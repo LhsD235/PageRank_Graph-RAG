@@ -23,10 +23,10 @@
 Python 환경에서 NumPy, SciPy, Numba를 설치하고 저장소 루트에서 실행합니다.
 
 ```powershell
-python -m pip install numpy scipy numba
-python review_pagerank/pagerank_benchmark.py --sizes 100 --densities 0.01 --repeats 1 --graph-samples 1 --build-repeats 1
+python -m pip install -r review_pagerank/requirements.txt
+.\review_pagerank\run_benchmark.ps1 -Sizes 100 -Densities 0.01 -Repeats 1 -GraphSamples 1 -BuildRepeats 1 -MaxIterations 1000
 ```
 
-현재 코드에는 보고서의 최신 실험 스크립트, 테스트 파일, 원본 CSV가 포함되어 있지 않습니다. 위 명령은 현재 벤치마크를 간단히 실행하는 예입니다. 보고서와 같은 조건으로 결과를 재현하려면 보고서에서 사용한 최신 코드와 실행 자료가 필요합니다.
+위 명령은 현재 벤치마크를 간단히 실행하는 예입니다. 3주차 보고서의 실험 프리셋 스크립트(`run_study_plan.ps1`), 테스트 파일, 원본 CSV는 별도 자료입니다. 현재 구현의 옵션과 출력은 [구현 README](../review_pagerank/README.md)에 정리되어 있습니다.
 
 Graph-RAG 진행 상황과 역할 분담은 [프로젝트 README](../README.md)에서 확인할 수 있습니다.

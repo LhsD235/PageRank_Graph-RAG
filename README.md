@@ -47,6 +47,7 @@ HotpotQA를 한국어판 구조화 데이터와 같은 형식으로 변환한다
 | 자료 | 내용 |
 | --- | --- |
 | [PageRank 벤치마크 실행 안내](docs/pagerank-benchmark.md) | 기존 Dense·CSR·CSC 비교 코드의 실행 방법과 재현 범위 |
+| [PageRank 구현 파일](review_pagerank/) | 벤치마크 코드, 의존성 목록과 PowerShell 실행 스크립트 |
 | [3주차 주간 보고서](docs/reports/week-03.md) | 이전 규모·밀도·norm·전환 구간 실험 기록 |
 | [초기 연구 일정](docs/research-plan.md) | 선형대수·희소행렬 준비와 본 연구 1주차 계획 |
 
