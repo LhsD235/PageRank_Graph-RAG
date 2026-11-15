@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="처음 참여하는 팀원을 위한 PageRank Graph-RAG 프로젝트 설명서. 연구 목표, 검색 흐름, 역할, 현재 구현과 시작 방법을 안내합니다.">
+  <title>처음 읽는 프로젝트 설명서 | PageRank Graph-RAG</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+  <header class="mast">
+    <a class="brand" href="index.html">S-CULT / PageRank Graph-RAG</a>
+    <nav aria-label="문서 선택"><a href="index.html" aria-current="page">프로젝트 설명서</a><a href="role-03.html">3번 담당 안내</a></nav>
+  </header>
+  <div class="hero">
+    <h1>질문에서 근거까지,<br>링크를 따라 찾는 연구</h1>
+    <p class="lead">벡터 검색에 PageRank를 더하면 정답 근거를 더 잘 찾을까?</p>
+    <a class="button" href="#overview">프로젝트 처음부터 읽기</a>
+  </div>
+  <div class="layout">
+    <aside class="toc" aria-label="목차">
+      <p>처음 참여했다면 이 순서로</p>
+      <a href="#overview">01 무엇을 연구하나</a><a href="#concepts">02 꼭 알아둘 용어</a><a href="#pipeline">03 질문 하나의 처리 흐름</a><a href="#people">04 역할과 인계</a><a href="#status">05 현재 상태와 일정</a><a href="#start">06 직접 시작하기</a><a href="#evaluation">07 결과를 읽는 방법</a><a href="#sources">08 원본 자료</a>
+    </aside>
+    <main id="main">
+      <section id="overview">
+        <h2><span class="num">01</span>무엇을 연구하나</h2>
+        <p>질문과 표현이 비슷한 문서만 찾으면, 정답을 완성하는 데 필요한 다른 문서를 놓칠 수 있습니다. 이 프로젝트는 <strong>문서 사이의 링크를 따라가면 놓친 근거를 찾을 수 있는지</strong> 확인합니다.</p>
+        <p>같은 문서 모음과 같은 질문에 두 검색 방식을 적용합니다. 하나는 문장 의미의 유사도로 찾는 <strong>벡터 검색</strong>, 다른 하나는 그 검색 결과에서 출발해 링크로 점수를 퍼뜨리는 <strong>PPR 결합 검색</strong>입니다.</p>
+        <div class="note"><p><strong>가상의 예시</strong>: “작가 A의 출생 도시가 속한 나라는?”이라는 질문에서 작가 문서에는 도시 이름만 있고, 도시 문서에 국가가 있다고 해봅시다. 작가 문서에서 도시 문서로 연결된 링크가 두 번째 근거를 찾는 데 도움이 될 수 있습니다. 실제 효과는 실험으로 확인해야 합니다.</p></div>
+        <p>검색한 근거는 나중에 LLM에 전달해 출처를 붙인 답변을 생성합니다. 핵심 연구 질문은 <strong>“PPR이 근거 검색 성능을 얼마나 바꾸며, 시간이 얼마나 더 드는가?”</strong>입니다.</p>
+      </section>
+      <section id="concepts">
+        <h2><span class="num">02</span>꼭 알아둘 용어</h2>
+        <p>아래 항목을 펼치면 쉬운 설명을 볼 수 있습니다.</p>
+        <details open><summary>RAG: 자료를 찾고, 그 자료로 답하기</summary><p>Retrieval-Augmented Generation. 질문을 받으면 관련 자료를 먼저 검색하고, LLM이 그 자료를 참고해 답하게 하는 흐름입니다. 검색을 잘해야 답변의 근거도 좋아질 수 있습니다.</p></details>
+        <details open><summary>임베딩과 벡터 검색: 문장의 의미를 숫자로 비교하기</summary><p>문장을 숫자 배열인 벡터로 바꾸는 작업이 임베딩입니다. 질문과 문단 벡터의 방향이 얼마나 비슷한지 코사인 유사도로 비교하고, 점수가 높은 문단을 고릅니다. 이 프로젝트에서는 문단을 검색하고 평가할 때 문서 ID로 묶습니다.</p></details>
+        <details open><summary>그래프: 문서는 점, 링크는 화살표</summary><p>문서 하나가 노드(정점), 원본 문서의 링크가 방향 간선입니다. A가 B를 링크했다고 해서 B도 A를 링크하는 것은 아닙니다. 문서 ID와 그래프 노드의 대응이 필요합니다.</p></details>
+        <details><summary>PageRank와 PPR: 어디에서 출발하느냐의 차이</summary><p>PageRank는 링크를 따라 점수를 전달해 문서의 중요도를 계산합니다. Personalized PageRank(PPR)는 질문과 관련된 문서에 재시작 확률을 집중합니다. 벡터 검색 결과와 점수를 이 출발 분포인 ‘시드’로 사용하려는 계획입니다. 초기 점수만 바꾸는 것과 재시작 분포를 개인화하는 것은 다릅니다.</p></details>
+        <details><summary>HotpotQA와 정답 근거: 여러 문서를 연결하는 질문</summary><p>이 프로젝트에서 사용할 계획인 질의응답 데이터입니다. 질문·정답뿐 아니라 정답을 뒷받침하는 근거를 공통 문서 ID에 연결해야 검색 결과가 맞는지 평가할 수 있습니다. 저장소 계획은 HotpotQA를 한국어판 구조화 데이터와 같은 형식으로 변환하는 것입니다. 데이터 언어와 번역 범위는 인계 시 확인합니다.</p></details>
+        <details><summary>Dense·CSR·CSC: 같은 그래프를 저장하는 방법</summary><p>Dense는 행렬 전체를 저장합니다. CSR·CSC는 주로 0이 아닌 간선 값과 그 위치를 저장하는 희소행렬 형식입니다. 기존 연구는 이 저장 방식의 속도와 메모리를 비교했습니다. 이것은 문서 검색 품질을 비교하는 실험과 구분해야 합니다.</p></details>
+      </section>
+      <section id="pipeline">
+        <h2><span class="num">03</span>질문 하나의 처리 흐름</h2>
+        <p>아래는 <strong>구현할 목표 흐름</strong>입니다. 현재 저장소에서 이 전체 흐름이 실행되지는 않습니다.</p>
+        <ol class="flow">
+          <li><strong>공통 준비</strong><span>문서와 문단에 ID를 붙입니다. 문단 임베딩과 방향 링크 그래프를 만들고, 정답 근거를 문서 ID에 연결합니다.</span></li>
+          <li><strong>질문 입력</strong><span>질문을 임베딩하고 문단과의 유사도를 계산합니다. 검색한 문단은 공통 문서 ID로 매핑합니다.</span></li>
+          <li><strong>벡터 검색 경로</strong><span>유사도에 따라 문서를 정렬하고, 중복 문서를 제거해 상위 k개를 반환합니다.</span></li>
+          <li><strong>PPR 결합 경로</strong><span>벡터 검색 후보와 점수를 시드로 사용합니다. 그래프 링크로 점수를 전파한 뒤 문서 상위 k개를 반환합니다.</span></li>
+          <li><strong>평가</strong><span>두 결과를 같은 정답 근거와 비교합니다. Recall@k와 단계별 검색 시간을 기록합니다.</span></li>
+          <li><strong>답변 생성</strong><span>각 검색 결과의 원문을 LLM에 전달합니다. 어떤 문서에 근거했는지 확인할 수 있는 답변을 생성합니다.</span></li>
+        </ol>
+        <div class="note"><p><strong>중요한 연결고리: 문서 ID.</strong> 벡터 검색 결과, 그래프 노드, 원문, 정답 근거가 모두 같은 ID 체계를 써야 합니다. 제목 문자열만 다르게 저장해도 연결이 끊길 수 있습니다.</p></div>
+      </section>
+      <section id="people">
+        <h2><span class="num">04</span>역할과 인계</h2>
+        <div class="table-wrap" role="region" aria-label="역할 분담표" tabindex="0"><table>
+          <caption>README의 역할 분담 기준. 사용자는 3번을 담당합니다.</caption>
+          <thead><tr><th scope="col">영역</th><th scope="col">주요 작업</th><th scope="col">다음 사람에게 줄 것</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 데이터·벡터 검색</strong><br>이현섭</td><td>데이터 변환, ID 매핑, 문단 임베딩, 유사도 검색</td><td>문서·문단·링크·정답 근거 파일, 문서 ID와 점수를 반환하는 함수</td></tr>
+            <tr><td><strong>2. 그래프·PageRank</strong></td><td>방향 그래프, 노드 매핑, 개인화 시드, PPR 계산</td><td>벡터 검색 결과를 받아 그래프 점수와 문서 순위를 반환하는 함수</td></tr>
+            <tr><td><strong>3. 통합·평가</strong><br>사용자 담당</td><td>공통 실행 흐름, 출처 답변, 동일 조건 평가, 사례 분석</td><td>질문부터 답변까지의 실행 프로그램, 결과표, 개선·악화 사례</td></tr>
+          </tbody>
+        </table></div>
+        <p>3번 담당은 데이터 변환이나 PPR 알고리즘 전체를 혼자 다시 만드는 역할이 아닙니다. <strong>1·2번의 결과가 연결되도록 입력·출력 약속을 맞추고, 그 연결과 비교 결과를 검증</strong>하는 역할입니다.</p>
+        <p><a href="role-03.html">내가 해야 할 일을 순서대로 보기</a></p>
+      </section>
+      <section id="status">
+        <h2><span class="num">05</span>현재 상태와 일정</h2>
+        <p class="caption">갱신: 2026년 11월 15일. 진행 상태는 README와 현재 로컬 파일 기준입니다.</p>
+        <ul>
+          <li><strong>현재 실행 가능한 것:</strong> 무작위 그래프에서 Dense·CSR·CSC PageRank의 시간과 메모리를 비교하는 벤치마크, 그리고 가상 데이터로 흐름을 확인하는 <a href="../integration/README.md">통합·평가 데모</a>.</li>
+          <li><strong>보고서에 기록된 것:</strong> 기존 저장 방식·수렴 조건 실험. 과거 테스트와 원본 CSV 일부는 현재 저장소에 포함되어 있지 않습니다.</li>
+          <li><strong>실제 모듈 연결 전:</strong> HotpotQA 변환, 벡터 검색, PPR 검색, 연구용 LLM. 통합·평가 실행기는 준비되었고, 실제 모듈은 인계 후 연결합니다. 기존 벤치마크 커널은 개인화 벡터 인자를 받지 않습니다.</li>
+        </ul>
+        <div class="table-wrap" role="region" aria-label="프로젝트 일정표" tabindex="0"><table>
+          <thead><tr><th scope="col">기간 / 2026년</th><th scope="col">목표</th></tr></thead>
+          <tbody>
+            <tr><td>11월 9~15일</td><td>개인화 벡터 적용, 임베딩·벡터 검색기 구성. 실행 검증 완료 여부는 확인 전.</td></tr>
+            <tr><td>11월 16~22일</td><td>샘플 데이터·문서 ID·그래프를 연결하고 평가 입력 규격 준비</td></tr>
+            <tr><td>11월 23~29일</td><td>두 검색기를 공통 진입점에서 문서 Top-k까지 실행</td></tr>
+            <tr><td>11월 30일~12월 6일</td><td>Recall@k·시간 비교, 질문별 원시 결과 보존</td></tr>
+            <tr><td>12월 7~13일</td><td>개선·악화 사례 분석, 소논문 초안</td></tr>
+            <tr><td>12월 14~18일</td><td>결과 검증, 소논문·발표자료·코드 정리</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section id="start">
+        <h2><span class="num">06</span>직접 시작하기</h2>
+        <p>3번 담당은 프로젝트 폴더에서 아래 데모부터 실행하세요. 별도 패키지 없이 평가·결과 저장 흐름을 확인할 수 있습니다. 가상 결과이므로 연구 성능표에 쓰지 않습니다.</p>
+        <pre><code>python -m integration.run --demo</code></pre>
+        <p><a href="../integration/README.md">출력 파일과 실제 검색 모듈 연결 방법 보기</a></p>
+        <p>먼저 이 설명서를 읽고, <a href="role-03.html#first">3번 담당의 첫 작업</a>으로 이동하세요. 기존 PageRank 코드를 체험하고 싶다면 Python 환경에서 아래 명령을 저장소 루트에서 실행합니다.</p>
+        <pre><code>python -m pip install -r review_pagerank/requirements.txt
+python review_pagerank/pagerank_benchmark.py --sizes 100 --densities 0.01 --repeats 1 --graph-samples 1 --build-repeats 1 --max-iterations 1000</code></pre>
+        <p>환경에 따라 <code>python</code> 대신 <code>python3</code>를 사용합니다. 이 명령은 질문에 답하는 프로그램이 아니라 <strong>기존 PageRank 벤치마크</strong>를 실행합니다. 처음에는 Numba 컴파일로 시간이 걸릴 수 있습니다.</p>
+        <p>기본 출력 위치는 <code>review_pagerank/pagerank_experiment_results.csv</code>와 <code>pagerank_experiment_summary.csv</code>입니다. 같은 이름의 결과 파일은 다시 실행하면 덮어쓸 수 있으니, 보존할 결과가 있으면 <code>--output</code>과 <code>--summary-output</code>으로 다른 경로를 지정하세요.</p>
+      </section>
+      <section id="evaluation">
+        <h2><span class="num">07</span>결과를 읽는 방법</h2>
+        <h3>Recall@k: 필요한 근거를 얼마나 찾았나</h3>
+        <p>정답 근거 문서 집합과 검색한 상위 k개 문서 집합이 얼마나 겹치는지 봅니다. 정답 근거가 2개인데 1개를 찾으면 Recall@k는 0.5입니다. 여러 질문의 결과를 평균 내 두 방식을 비교합니다.</p>
+        <h3>검색 시간: 어느 단계에서 시간이 드나</h3>
+        <p>질문 임베딩, 벡터 검색, PPR 재정렬을 나누어 측정합니다. 데이터 전처리·문서 임베딩·그래프 구축은 준비 비용으로 별도 기록하고, LLM 답변 시간도 검색 시간과 분리합니다.</p>
+        <h3>숫자 하나로 결론 내리지 않기</h3>
+        <p>평균 Recall이 올라도 악화된 질문이 있을 수 있습니다. 더 찾은 근거, 잃은 근거, 추가 시간을 함께 확인하세요. 기존 희소행렬 벤치마크가 빠르다는 사실만으로 PPR 검색의 정확도가 높다는 결론을 낼 수는 없습니다.</p>
+      </section>
+      <section id="sources">
+        <h2><span class="num">08</span>원본 자료</h2>
+        <ul>
+          <li><a href="../README.md">프로젝트 README</a>: 연구 목표, 역할, 진행 상태와 후속 일정</li>
+          <li><a href="research-plan.md">초기 연구 일정</a>: 선형대수·희소행렬 준비 과정</li>
+          <li><a href="pagerank-benchmark.md">벤치마크 안내</a>: 실행 방법과 재현 범위</li>
+          <li><a href="reports/week-03.md">3주차 보고서</a>: 과거 구현·실험·결과 기록</li>
+          <li><a href="../review_pagerank/pagerank_benchmark.py">현재 구현 코드</a>와 <a href="../review_pagerank/README.md">구현 README</a>: 실제 제공되는 기능과 옵션</li>
+        </ul>
+        <p class="caption">Markdown·Python 링크는 원본 파일입니다. 로컬 브라우저에 따라 텍스트로 열리거나 다운로드될 수 있습니다.</p>
+      </section>
+    </main>
+  </div>
+  <footer>PageRank Graph-RAG / 처음 참여하는 팀원을 위한 설명서<br>다음 읽을 문서: <a href="role-03.html">3번 담당 작업 안내</a></footer>
+</div>
+</body>
+</html>
