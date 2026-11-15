@@ -31,6 +31,8 @@ S-CULT 팀이 PageRank와 PPR을 문서 검색에 적용하기 위한 연구 계
 
 A가 데이터 계약과 개발 질문 20개를 먼저 준비하고 B와 C는 그 예제로 병렬 작업한다. A의 평가 계산은 B가 손계산 예제로 검토하며, B와 C는 서로의 검색기를 검토한다. 이름은 A/B/C로 유지한다.
 
+A의 [HotpotQA 인계 데이터와 채점 명세](data/hotpotqa_study/README.md), [데이터 구성·검증 보고서](docs/reports/hyeonseop-data-evaluation.md)를 확인할 수 있다.
+
 ## 데이터·검색 기본 설정
 
 아래 값은 계획서에 합의된 구현 기본값이며, 실험 완료 수치가 아니다.

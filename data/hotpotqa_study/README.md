@@ -1,0 +1,21 @@
+# HotpotQA 개발·평가 데이터
+
+[HotpotQA 원 논문](https://aclanthology.org/D18-1259/)과 [공식 배포본](https://huggingface.co/datasets/hotpotqa/hotpot_qa/tree/refs%2Fconvert%2Fparquet/distractor/validation)의 영어 Distractor 검증 세트에서 추출했다. 원문·문항의 출처와 라이선스는 HotpotQA 및 원본 영어 위키백과 기여자, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)이다. 원문 제목과 문장 배열을 보존했으며 출처 문서는 제목으로 식별할 수 있다.
+
+- `documents.jsonl`은 300개 질문의 후보 문단을 합친 공통 검색 집합이다. 제목과 원본 문장 배열의 조합이 동일한 문단을 병합했고, SHA-256 값으로 문단 ID를 부여했다. 총 2,973개다.
+- `dev_queries.jsonl`은 개발 60개, `final_queries.jsonl`은 최종 평가 240개다. `handoff_queries.jsonl`은 개발 세트의 처음 20개다.
+- 각 `*_gold.jsonl`에는 질문 ID, 정답, 근거 문단 ID와 0부터 시작하는 문장 번호가 있다. 검색기와 그래프에는 문서 및 질문 파일만 전달하고 채점할 때 근거 파일을 읽는다.
+- `audit.json`에는 입력 파일의 해시와 검수 결과가 있다.
+
+질문은 `SHA256("42:" + question_id)` 순으로 정렬해 처음 300개를 사용했다. 동일한 Distractor 후보를 모은 2,973문단 검색 실험이며, 전체 Wikipedia를 검색하는 FullWiki 설정과는 범위가 다르다.
+
+## 재생성과 채점
+
+`validation.jsonl`은 공식 Parquet를 각 행의 중첩 필드와 열 순서를 보존해 JSONL로 변환한 파일이다. 동일한 필드 구조를 사용하면 아래 명령으로 표본을 다시 생성할 수 있다.
+
+```powershell
+python -X utf8 prepare_hotpot_study.py path/to/validation.jsonl
+python -X utf8 evaluate_hotpot_retrieval.py data/hotpotqa_study path/to/rankings.jsonl --split dev
+```
+
+검색 결과는 질의마다 `{"id":"질문 ID","ranked_document_ids":["문단 ID","문단 ID"]}` 형식의 한 행으로 전달한다. 채점기는 k=1·2·5·10에서 Recall, Precision 및 모든 근거 회수율을 질의별로 계산해 평균하고 질문 유형별 결과도 출력한다. 검색 결과가 누락된 질문의 지표는 0으로 집계한다.
