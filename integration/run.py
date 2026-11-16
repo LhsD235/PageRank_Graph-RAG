@@ -240,10 +240,13 @@ def main(argv=None):
         for q in questions:
             for i in range(args.repeats):
                 pair = retrieve(backend, q, docs, args.k, args.candidate_count, i)
+                if i == 0:
+                    answer_pair = pair
                 for row in pair:
                     rows.append(row)
                     write_jsonl(raw, row)
-                    write_jsonl(answers, answer(backend, q, row, docs, args.context_chars))
+            for row in answer_pair:
+                write_jsonl(answers, answer(backend, q, row, docs, args.context_chars))
     summary, valid = summarize(rows, [q['query_id'] for q in questions], {q['query_id']: q['gold_doc_ids'] for q in questions}, args.repeats)
     with open(run_dir / 'summary.csv', 'x', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=summary[0].keys())

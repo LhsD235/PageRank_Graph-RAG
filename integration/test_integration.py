@@ -93,12 +93,26 @@ class EvaluationTests(unittest.TestCase):
             self.assertNotIn('private', (run / 'answers.jsonl').read_text())
             self.assertIn(',0,,', (run / 'summary.csv').read_text())
 
+    def test_generation_does_not_repeat_with_search_measurements(self):
+        from integration.demo import DemoBackend
+        for repeats in (1, 5):
+            backend = DemoBackend()
+            with tempfile.TemporaryDirectory() as tmp, patch(
+                    'integration.demo.create_backend', return_value=backend), patch.object(
+                    backend, 'generate_answer', wraps=backend.generate_answer) as generate:
+                run = main(['--demo', '--repeats', str(repeats), '--output', tmp])
+                self.assertEqual(generate.call_count, 4)
+                rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text().splitlines()]
+                self.assertEqual(len(rows), 4 * repeats)
+
     def test_demo_end_to_end(self):
         with tempfile.TemporaryDirectory() as tmp:
             run = main(['--demo', '--warmup', '0', '--repeats', '2', '--output', tmp])
             rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text().splitlines()]
             answers = [json.loads(x) for x in (run / 'answers.jsonl').read_text().splitlines()]
             self.assertEqual(len(rows), 8)
+            self.assertEqual(len(answers), 4)
+            self.assertTrue(all(x['repeat_index'] == 0 for x in answers))
             self.assertTrue(all(x['status'] == 'ok' for x in rows + answers))
             self.assertTrue(json.loads((run / 'config.json').read_text())['demo_is_synthetic'])
             self.assertIn('common_valid_queries', (run / 'summary.csv').read_text())
