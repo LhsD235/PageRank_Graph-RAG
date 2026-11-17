@@ -1,0 +1,90 @@
+/* Hallmark · shape: Long Document · theme: Vellum, parchment · genre: editorial · hero: Banner · nav: document links · footer: reading onward · draw: d3ca56 adapted for documentation · v2.0.0 */
+/* Critique: prioritize Korean reading, source status and actionable handoffs over a promotional layout. */
+/* Hallmark · waive 78 · Long Document uses inline reading headings · documentation headings stay at 30px to preserve hierarchy beside the contents index */
+/* Hallmark · waive 59 · contiguous reading sections with a sticky contents index · documentation uses compact spacing so readers can follow related instructions */
+/* Hallmark · waive 77 · text and source tables are the material of this manual · documentation sections carry explanations without unrelated visuals or filler */
+/* waive: long-form word and section budgets, compact hero, system Korean fonts, no photography; these are offline reference manuals. */
+:root {
+  --paper: #f8f5ee; --surface: #eee9dd; --ink: #29271f; --muted: #625e53;
+  --rule: #c9c1b1; --accent: #3044a0; --accent-deep: #213174; --accent-soft: #e7eaf6;
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; scroll-padding-top: 24px; }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 17px/1.8 var(--font-body); word-break: keep-all; overflow-wrap: break-word; }
+a { color: var(--accent); text-underline-offset: 4px; }
+a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
+a:active { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.skip { position: absolute; transform: translateY(-160%); padding: 12px 20px; background: var(--paper); z-index: 2; }
+.skip:focus-visible { transform: none; }
+.shell { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.mast { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 4px double var(--ink); font-size: 15px; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 700; }
+.mast nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.mast [aria-current="page"] { color: var(--ink); font-weight: 700; }
+.hero { padding: 64px 0 52px; max-width: 980px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.35; min-width: 0; overflow-wrap: break-word; }
+h1 { font-size: clamp(35px, 4.6vw, 58px); letter-spacing: -.045em; margin: 0 0 24px; font-weight: 750; }
+.lead { max-width: 780px; font-size: 21px; color: var(--muted); margin: 0 0 28px; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; background: var(--accent); color: var(--paper); text-decoration: none; border: 1px solid var(--accent); border-radius: 2px; font-size: 16px; }
+.button:hover { background: var(--accent-deep); color: var(--paper); }
+.button:active { background: var(--ink); color: var(--paper); }
+.layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 56px; align-items: start; border-top: 1px solid var(--ink); }
+.toc { position: sticky; top: 24px; padding: 28px 0; font-size: 15px; }
+.toc p { margin: 0 0 12px; font-weight: 700; }
+.toc a { display: block; padding: 8px 0; text-decoration: none; }
+main { min-width: 0; }
+section { padding: 32px 0 40px; border-bottom: 1px solid var(--rule); scroll-margin-top: 24px; }
+h2 { margin: 0 0 24px; font-size: 30px; letter-spacing: -.03em; }
+h2 .num { padding-right: 12px; font-size: 22px; font-variant-numeric: tabular-nums; }
+h3 { margin: 28px 0 12px; font-size: 20px; }
+p { margin: 0 0 16px; }
+li { padding-left: 4px; margin-bottom: 12px; }
+ol, ul { padding-left: 24px; }
+.note { margin: 24px 0; padding: 20px 24px; background: var(--surface); border: 1px solid var(--rule); }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.caption { color: var(--muted); font-size: 14px; }
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; text-align: left; }
+caption { text-align: left; color: var(--muted); font-size: 14px; padding-bottom: 12px; }
+th, td { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+thead { border-top: 4px double var(--ink); }
+th { font-size: 14px; font-weight: 600; color: var(--muted); }
+tbody tr:hover { background: var(--accent-soft); }
+code, pre { font-family: var(--font-code); font-size: .88em; }
+code { overflow-wrap: anywhere; }
+pre { background: var(--surface); border: 1px solid var(--rule); padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.flow { list-style: none; padding: 0; margin: 24px 0; border-top: 1px solid var(--rule); }
+.flow li { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 20px; padding: 16px 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.flow strong { color: var(--accent); }
+.formula { padding: 24px; background: var(--accent-soft); font-size: 20px; font-variant-numeric: tabular-nums; }
+details { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+details p { margin: 12px 0 0; color: var(--muted); }
+footer { margin-top: 48px; padding: 24px 0 36px; border-top: 4px double var(--ink); color: var(--muted); font-size: 14px; }
+@media (max-width: 800px) {
+  .shell { padding: 0 24px; }
+  .mast { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .hero { padding: 40px 0 32px; }
+  .lead { font-size: 19px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { position: static; border-bottom: 1px solid var(--rule); padding: 20px 0; }
+  .toc a { display: inline-block; margin-right: 20px; }
+  h2 { font-size: 26px; }
+  .flow li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  th, td { padding: 12px 8px; min-width: 100px; }
+}
+@media print {
+  :root { --paper: #fefefd; --surface: #f5f5f5; --ink: #171712; --muted: #333; --rule: #aaa; --accent: #222; --accent-soft: #f5f5f5; }
+  body { font-size: 11pt; }
+  .shell { max-width: none; padding: 0; }
+  .toc, .skip, .button, .mast nav { display: none; }
+  .layout { display: block; }
+  .hero { padding: 24px 0; }
+  section { padding: 24px 0; }
+  h2, h3 { break-after: avoid; }
+  tr, pre, .note { break-inside: avoid; }
+  .table-wrap { overflow: visible; }
+}
