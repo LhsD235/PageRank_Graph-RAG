@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="S-CULT 브랜치 검토, 수정, 머지 및 남은 작업을 초보자에게 설명하는 작업 보고서">
+<title>브랜치 통합 작업 내역 · 2026.11.17 | S-CULT</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="shell">
+<header class="mast"><a class="brand" href="index.html">S-CULT / PageRank Graph-RAG</a><nav aria-label="문서 이동"><a href="../README.md">현재 연구 계획</a><a href="index.html">프로젝트 설명서</a></nav></header>
+<div class="hero"><p class="caption">작업일 2026년 11월 17일 · GitHub 실제 처리 결과</p><h1>세 브랜치의 작업을<br>하나의 main으로</h1><p class="lead">데이터, 그래프, 통합·평가 도구를 검토하고 수정한 뒤 합쳤습니다. 이제 한 저장소에서 각 도구를 실행할 수 있습니다. 본실험 전체 연결은 다음 작업입니다.</p><a class="button" href="#next">남은 작업 확인하기</a></div>
+<div class="layout">
+<aside class="toc" aria-label="목차"><p>작업 내역 읽기</p><a href="#result">01 무엇이 합쳐졌나</a><a href="#terms">02 Git 용어부터</a><a href="#fixes">03 발견한 문제와 수정</a><a href="#checks">04 어떻게 확인했나</a><a href="#next">05 아직 끝나지 않은 일</a><a href="#run">06 직접 실행하기</a><a href="#evidence">07 GitHub 기록</a></aside>
+<main id="main">
+<section id="result"><h2><span class="num">01</span>무엇이 합쳐졌나</h2><p><strong>세 원격 작업 브랜치의 코드가 main에 반영되었습니다.</strong> 데이터는 기존 PR을 머지했고, 그래프와 통합 도구는 충돌 해결·검토 내용을 포함한 별도 PR로 합쳤습니다. 원본 브랜치 커밋 이력은 보존했습니다.</p>
+<div class="table-wrap" role="region" aria-label="브랜치별 처리" tabindex="0"><table><caption>코드 통합 완료 기준 main: <code>0be65bc</code>. 이 보고서는 이후 문서 PR로 추가합니다.</caption><thead><tr><th scope="col">작업 브랜치</th><th scope="col">들어온 기능</th><th scope="col">판단·처리</th></tr></thead><tbody>
+<tr><td><code>Hyeonseop</code><br><code>fbe8baf</code></td><td>HotpotQA 2,973문단, 개발 60·최종 240·인계 20문항, 정답 근거, 채점기, 두 파일럿</td><td>기존 리뷰 수정 확인 후 <a href="https://github.com/LhsD235/PageRank_Graph-RAG/pull/2">PR #2 머지</a></td></tr>
+<tr><td><code>feature/graph-ppr</code><br><code>41fc310</code></td><td>문서 링크 그래프와 PPR 계산 모듈</td><td>중복 파일 충돌·기본 경로·입력 문제 수정, 그래프 테스트 5개 추가 후 <a href="https://github.com/LhsD235/PageRank_Graph-RAG/pull/3">PR #3 머지</a></td></tr>
+<tr><td><code>Sichan</code><br><code>ee32a89</code></td><td>검색 비교 실행기, 결과 저장, 선택적 답변 검사, 초보자 안내</td><td>README 충돌 해결·연구 규약과 다른 점 명시 후 <a href="https://github.com/LhsD235/PageRank_Graph-RAG/pull/4">PR #4 머지</a></td></tr>
+</tbody></table></div>
+<div class="note"><p><strong>“머지 완료”와 “연구 완료”는 다릅니다.</strong> 준비된 부품과 검증 도구를 한 작업대에 모은 상태입니다. 의미 임베딩 검색기·문서–개체 그래프·최종 채점 규약까지 연결한 프로그램은 아직 아닙니다.</p></div>
+<ol class="flow"><li><strong>준비된 재료</strong><span>검증된 HotpotQA 문단·질문·정답 근거</span></li><li><strong>실행 가능한 파일럿</strong><span>문자 TF-IDF 검색 → 문서 링크 PPR → Recall 비교</span></li><li><strong>실행 가능한 데모</strong><span>가상 검색 결과 → 반복 측정 → 결과 파일·답변 인용 검사</span></li><li><strong>다음 연결</strong><span>실제 의미 임베딩 검색 → 연구용 문서–개체 PPR → 전체 질문 평가</span></li></ol></section>
+<section id="terms"><h2><span class="num">02</span>Git 용어부터</h2>
+<details open><summary>브랜치: 각자의 작업 공간</summary><p>같은 프로젝트에서 각자 기능을 만들 수 있는 갈래입니다. main은 팀이 함께 사용하는 기준 갈래입니다. 브랜치에 코드가 올라왔다고 자동으로 main에 들어오는 것은 아닙니다.</p></details>
+<details open><summary>PR: 합치기 전에 변경을 보여주는 검토 창</summary><p>Pull Request는 “이 작업을 main에 넣자”는 제안입니다. 무엇을 고쳤는지, 어떤 검사를 했는지, 어떤 한계가 있는지를 기록했습니다. 머지는 검토한 변경을 main에 반영하는 작업입니다.</p></details>
+<details><summary>충돌: 두 사람이 같은 파일을 다르게 수정한 상태</summary><p>그래프와 데이터 브랜치가 같은 파일을 각각 추가했고, 통합 브랜치의 README도 현재 연구 계획과 달랐습니다. 양쪽 내용을 대조해 필요한 코드를 살리고 최신 연구 계획을 유지했습니다.</p></details>
+<details><summary>회귀 테스트: 수정하다 기존 기능이 깨지지 않았는지 검사</summary><p>예를 들어 정답 파일 한 줄이 빠진 입력은 반드시 실패해야 합니다. 작은 예제를 자동 실행해 예상 결과가 유지되는지 확인합니다. 테스트 통과는 해당 검사 범위의 정상 동작을 뜻합니다.</p></details>
+<details><summary>이슈: 아직 구현하지 않은 일을 남기는 작업표</summary><p>현재 도구를 최종 실험용으로 만들기 위해 무엇을 추가해야 하는지 완료 기준과 함께 기록했습니다. 원인과 작업 범위를 잊지 않도록 남긴 후속 작업입니다.</p></details></section>
+<section id="fixes"><h2><span class="num">03</span>발견한 문제와 수정</h2>
+<h3>① 데이터 채점기의 과거 문제는 수정되어 있었습니다</h3><p>정답 파일에서 질문이 빠져도 그 질문을 평가에서 빼면 점수가 높아 보일 수 있습니다. 데이터 브랜치는 질문·정답 ID가 정확히 일치하는지 먼저 검사하도록 이미 수정되어 있었습니다. 이를 재검토하고 <a href="https://github.com/LhsD235/PageRank_Graph-RAG/pull/2#issuecomment-6936551367">PR #2에 확인 코멘트</a>를 남겼습니다. 검색 결과만 없는 질문은 그대로 0점으로 집계됩니다.</p>
+<h3>② 그래프 계산을 한 곳에서 사용하게 했습니다</h3><p>데이터 파일럿과 그래프 브랜치에 PPR 계산이 중복되어 있었습니다. <code>graphrag_pilot.py</code>가 <code>graph_ppr.py</code>를 불러오게 합쳐 앞으로 한쪽만 수정해 동작이 달라지는 일을 줄였습니다.</p>
+<h3>③ 기본 실행 경로와 점수 입력을 고쳤습니다</h3><p>기본 데이터 경로가 저장소에 없는 위치를 가리켜, 인자 없이 실행하면 파일을 찾지 못했습니다. 커밋된 한국어 파일럿 경로로 수정했습니다. 정수 점수 배열은 실수로 바꿔 정규화 오류를 막고, 음수·NaN·무한대·크기가 다른 점수 배열 및 잘못된 설정은 계산 전에 거부하도록 했습니다.</p>
+<h3>④ 예전 안내와 현재 연구 계획을 구분했습니다</h3><p>현재 README의 역할은 A(데이터·평가), B(벡터·통합), C(그래프·PPR)입니다. 초기 HTML·3번 계획서에는 과거 안내임을 표시하고 최신 README로 연결했습니다. 통합 도구의 공통 성공 질문 요약과 파일럿의 점수 비례 시드를 최종 연구 규약으로 착각하지 않도록 차이를 문서화했습니다.</p>
+<p>원본 브랜치는 삭제하거나 강제로 덮어쓰지 않았습니다. 기존 로컬 <code>Sichan</code> 작업 폴더와 <code>results/</code>도 보존하고 별도 Git 작업 폴더에서 검증했습니다.</p></section>
+<section id="checks"><h2><span class="num">04</span>어떻게 확인했나</h2>
+<div class="table-wrap" role="region" aria-label="검증 결과" tabindex="0"><table><caption>로컬 Python 3 환경 · NumPy 2.2.6 / SciPy 1.17.1 · GitHub CI 체크는 등록되어 있지 않았습니다.</caption><thead><tr><th scope="col">검사</th><th scope="col">결과</th><th scope="col">검증한 의미</th></tr></thead><tbody>
+<tr><td>데이터 채점 테스트</td><td>4개 통과</td><td>정답 누락·중복·빈 근거·미등록 문서 거부, 검색 누락 0점</td></tr>
+<tr><td>새 그래프 테스트</td><td>5개 통과</td><td>방향·중복 링크, dangling node, 확률 합, 동점·0점, 잘못된 입력, 미수렴</td></tr>
+<tr><td>통합 실행기 테스트</td><td>8개 통과</td><td>Recall, 반복 누락, 인용·문맥 한도, 실패 보존, 출력 파일, 답변 호출 횟수</td></tr>
+<tr><td>합친 코드 전체 테스트</td><td><strong>총 17개 통과</strong></td><td>한 트리에서 세 영역을 함께 실행</td></tr>
+<tr><td>HotpotQA 데이터 검사</td><td>통과</td><td>2,973개 문서 해시, 60/240 분할 비중복, 인계 20개 포함, 모든 근거 문서·문장 참조</td></tr>
+<tr><td>두 파일럿 재현</td><td>변경 전후 전체 JSON 동일</td><td>중복 계산을 분리한 뒤에도 질문별 순위·점수 요약이 유지됨</td></tr>
+</tbody></table></div>
+<h3>파일럿 숫자는 무엇을 뜻하나요?</h3><p>Recall@5는 정답 근거 중 상위 5개 결과에서 찾은 비율입니다. 필요한 근거가 2개이고 1개를 찾으면 그 질문은 50%입니다. 아래는 질문별 비율을 평균한 값입니다.</p>
+<div class="table-wrap" role="region" aria-label="파일럿 결과" tabindex="0"><table><thead><tr><th scope="col">작은 실험</th><th scope="col">문서 / 질문</th><th scope="col">벡터</th><th scope="col">PPR</th></tr></thead><tbody><tr><td>한국어 판 구조론</td><td>110 / 4</td><td>79.17%</td><td>79.17%</td></tr><tr><td>영어 HotpotQA 링크</td><td>80 / 8</td><td>81.25%</td><td>81.25%</td></tr></tbody></table></div>
+<p><strong>이 표본에서는 PPR 추가로 평균 Recall@5가 좋아지지 않았습니다.</strong> 문자 TF-IDF·문서 링크 파일럿의 재현 결과이며, 계획된 의미 임베딩·문서–개체 그래프의 최종 성능이나 속도를 말해주지는 않습니다.</p></section>
+<section id="next"><h2><span class="num">05</span>아직 끝나지 않은 일</h2><p>이번에 머지를 보류한 원격 작업 브랜치는 없습니다. 대신 다음 항목은 미완료 기능으로 남겼고, 완료됐다고 표시하거나 최종 실험을 실행하지 않았습니다.</p>
+<ol><li><strong>B · 실제 검색기 연결 — <a href="https://github.com/LhsD235/PageRank_Graph-RAG/issues/5">이슈 #5</a></strong><br>의미 임베딩 검색기와 실제 백엔드가 필요합니다. 문서의 <code>id</code>를 실행기의 <code>doc_id</code>로 맞추는 등 ID를 보존하는 변환도 필요합니다. 정답은 채점에만 사용해야 합니다.</li>
+<li><strong>C · 연구용 그래프·PPR — <a href="https://github.com/LhsD235/PageRank_Graph-RAG/issues/6">이슈 #6</a></strong><br>문서–개체 그래프, 상위 5문서 균등 시드, 전체 노드 균등 dangling 재분배가 필요합니다. 현재 문서 링크 파일럿은 점수 비례 시드·시드 분포 재분배를 사용합니다.</li>
+<li><strong>A/B · 최종 평가 기준 — <a href="https://github.com/LhsD235/PageRank_Graph-RAG/issues/7">이슈 #7</a></strong><br>실패 질문 0점, k=1·2·5·10, 방법 순서 섞기, 3회 시간 측정 및 시간 분포 통계를 맞춰야 합니다. 최종 240문항은 설정을 동결한 뒤 실행합니다.</li></ol>
+<div class="note"><p><strong>실패를 빼면 왜 위험한가요?</strong> 두 질문 중 하나만 성공해서 100%이고 다른 하나는 실패했다면, 성공 질문만 평균하면 100%입니다. 실패를 0점으로 포함하면 전체 평균은 50%입니다. 현재 통합 실행기의 요약은 전자에 가까운 진단용이라 최종 품질표에 그대로 사용하면 안 됩니다.</p></div>
+<p>전체 원본 재수집·재생성, 과거 벤치마크 전면 재실험, 의미 임베딩 모델 다운로드, 외부 LLM 호출은 이번 작업에 포함하지 않았습니다. 커밋된 데이터와 제공된 도구의 머지·재현성을 확인한 범위입니다.</p></section>
+<section id="run"><h2><span class="num">06</span>직접 실행하기</h2><p>저장소를 내려받은 뒤 프로젝트 루트에서 실행합니다. 기존 작업 폴더에 수정 중인 파일이 있다면 별도 폴더에서 최신 main을 받으세요.</p>
+<pre><code>git clone https://github.com/LhsD235/PageRank_Graph-RAG.git PageRank_Graph-RAG-main
+cd PageRank_Graph-RAG-main
+python3 -m pip install -r review_pagerank/requirements.txt
+python3 -m unittest discover -v</code></pre>
+<h3>가상 데이터로 통합 도구 확인</h3><pre><code>python3 -m integration.run --demo</code></pre><p>새 <code>results/날짜-고유값/</code> 폴더에 설정, 질문별 검색 기록, 답변 기록, 요약표와 사례 파일이 생깁니다. 이 데모는 실제 검색 품질 실험이 아닙니다.</p>
+<h3>커밋된 데이터로 파일럿 확인</h3><pre><code>python3 graphrag_pilot.py
+python3 graphrag_pilot.py --data data/prepared/hotpotqa_live_links</code></pre><p>첫 명령은 한국어 파일럿, 두 번째는 영어 파일럿입니다. JSON 결과가 터미널에 표시됩니다. 운영체제에 따라 <code>python3</code> 대신 <code>python</code>을 사용합니다.</p>
+<p>이 HTML은 <code>docs/guide.css</code>와 함께 두면 인터넷 없이 읽을 수 있습니다. GitHub 링크를 열 때만 인터넷이 필요합니다. GitHub 파일 화면에서는 HTML이 원문으로 보일 수 있으므로 내려받은 뒤 브라우저로 여세요.</p></section>
+<section id="evidence"><h2><span class="num">07</span>GitHub 기록</h2><ul>
+<li><a href="https://github.com/LhsD235/PageRank_Graph-RAG/pull/2">PR #2 · 데이터·채점 머지</a> — main 커밋 <code>b1dc2c6</code></li>
+<li><a href="https://github.com/LhsD235/PageRank_Graph-RAG/pull/3">PR #3 · 그래프 통합·수정·테스트</a> — main 커밋 <code>0c1c3b3</code></li>
+<li><a href="https://github.com/LhsD235/PageRank_Graph-RAG/pull/4">PR #4 · 통합·평가 도구와 안내</a> — main 커밋 <code>0be65bc</code></li>
+<li><a href="https://github.com/LhsD235/PageRank_Graph-RAG/issues/5">이슈 #5 · 실제 백엔드</a> / <a href="https://github.com/LhsD235/PageRank_Graph-RAG/issues/6">#6 · 연구용 그래프</a> / <a href="https://github.com/LhsD235/PageRank_Graph-RAG/issues/7">#7 · 최종 평가</a></li>
+<li><a href="../integration/README.md">통합 도구의 규격·제한</a> / <a href="../data/prepared/README.md">파일럿 실행·그래프 규격</a> / <a href="../data/hotpotqa_study/README.md">HotpotQA 데이터 규격</a></li></ul>
+<p class="caption">저장소 접근 권한이 필요한 링크가 있을 수 있습니다. 테스트는 로컬에서 실행했습니다. HTML의 목차·로컬 링크·문서 구조를 검사했습니다. 브라우저 연결 호스트를 사용할 수 없어 실제 화면의 육안 검사는 수행하지 못했습니다. 이 보고서는 본실험 성능 검증 보고서가 아닙니다.</p></section>
+</main></div><footer>S-CULT · 2026년 11월 17일 브랜치 통합 작업 기록<br><a href="../README.md">최신 연구 규약 확인하기</a></footer></div>
+</body></html>

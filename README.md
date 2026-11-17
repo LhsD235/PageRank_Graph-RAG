@@ -101,6 +101,8 @@ HotpotQA 일부를 합친 공통 문서 집합에서 주석된 지원 문단을 
 
 ## 저장소 안내
 
+- [2026-11-17 브랜치 검토·수정·머지 내역 (초보자용 HTML)](docs/merge-review-2026-11-17.html)
+
 - [PageRank 벤치마크 실행 안내](docs/pagerank-benchmark.md)
 - [기존 PageRank 구현 파일](review_pagerank/)
 - [3주차 주간 보고서](docs/reports/week-03.md)
