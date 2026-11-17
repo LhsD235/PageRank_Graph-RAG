@@ -1,0 +1,8 @@
+{
+  "source_sha256": "1964d70f3252b714510067bdc2c72b657d9eae1ae3a590cc56a45df970567cce",
+  "documents": 2973,
+  "dev": 60,
+  "final": 240,
+  "handoff_subset_of_dev": 20,
+  "invalid_sentence_references": []
+}

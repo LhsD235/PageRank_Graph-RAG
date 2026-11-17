@@ -1,0 +1,11 @@
+{
+  "link_source": "Current English Wikipedia MediaWiki API (namespace 0, page-level links)",
+  "collected_utc": "2026-11-13T02:00:06.527393+00:00",
+  "sample_seed": 7,
+  "matched_documents": 80,
+  "unmatched_titles": [],
+  "documents": 80,
+  "paragraphs": 80,
+  "questions": 8,
+  "edges": 131
+}
