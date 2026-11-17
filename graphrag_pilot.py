@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.sparse import csr_matrix
+from graph_ppr import build_graph, personalized_pagerank
 
 
 def read_jsonl(path):
@@ -58,34 +59,6 @@ def vector_scores(question, index, document_count):
     return scores
 
 
-def build_graph(document_index, edges):
-    pairs = sorted({(document_index[edge["source"]], document_index[edge["target"]])
-                    for edge in edges})
-    count = len(document_index)
-    sources = np.array([pair[0] for pair in pairs], dtype=int)
-    targets = np.array([pair[1] for pair in pairs], dtype=int)
-    degrees = np.bincount(sources, minlength=count)
-    incoming = csr_matrix((1.0 / degrees[sources], (targets, sources)), shape=(count, count))
-    return incoming, degrees == 0
-
-
-def personalized_pagerank(graph, scores, seed_count, damping=0.85, tolerance=1e-10):
-    incoming, dangling = graph
-    seeds = np.argsort(-scores, kind="stable")[:seed_count]
-    restart = np.zeros_like(scores)
-    restart[seeds] = scores[seeds]
-    if restart.sum() == 0:
-        return restart
-    restart /= restart.sum()
-    rank = restart.copy()
-    for _ in range(1000):
-        next_rank = damping * (incoming @ rank) + (
-            1 - damping + damping * rank[dangling].sum()
-        ) * restart
-        if np.abs(next_rank - rank).sum() < tolerance:
-            return next_rank
-        rank = next_rank
-    raise RuntimeError("Personalized PageRank did not converge")
 
 
 def evaluate(scores, document_ids, gold, k):
@@ -103,7 +76,7 @@ def evaluate(scores, document_ids, gold, k):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data/ko_tectonics"))
+    parser.add_argument("--data", type=Path, default=Path("data/prepared/ko_tectonics"))
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--seeds", type=int, default=5)
     args = parser.parse_args()
