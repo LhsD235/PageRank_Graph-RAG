@@ -1,8 +1,15 @@
 # S-CULT: PPR 기반 RAG 검색 연구 계획
 
-S-CULT 팀이 PageRank와 PPR을 문서 검색에 적용하기 위한 연구 계획이다. 벡터 검색과 PPR 결합 검색의 구현·평가를 앞으로 진행한다.
+S-CULT 팀이 PageRank와 PPR을 문서 검색에 적용하기 위한 연구 계획이다. 의미 임베딩과 문서–개체 PPR의 본실험 구현·평가를 진행한다. 데이터·파일럿·평가 도구의 현재 상태는 아래를 참고한다.
 
 기존 연구의 진행 내용과 일정은 [팀 진행 추적](https://app.notion.com/p/b140b15ff9198391b06f01ea8ebca7ce)과 [후속 연구 체크리스트](https://app.notion.com/p/5780b15ff9198321aa178135fe4a72ad)에서 확인한다.
+
+## 현재 구현 상태 · 2026년 11월 17일
+
+- **데이터·채점:** HotpotQA 공통 문단 2,973개, 개발 60문항·최종 240문항·인계 20문항과 ID·근거 검증, 검색 결과 채점기를 제공한다.
+- **그래프 파일럿:** `graphrag_pilot.py`는 문자 TF-IDF와 문서 링크 PPR을 실행한다. 공유 계산은 `graph_ppr.py`에 있다. 본실험의 의미 임베딩·문서–개체 그래프와는 별도다.
+- **통합 도구:** `integration.run`은 백엔드 연결 규격, 반복 측정·결과 저장·선택적 답변 검사를 제공한다. 기본 실행은 합성 데모이며 실제 파일럿과 자동 연결되지 않는다.
+- **검증 범위:** 데이터·그래프·통합 테스트가 통과했다. 본실험 전체 실행과 최종 성능 검증은 아직이다. 기존 HTML 및 3번 구현 계획서는 초기 인계 자료이며, 연구 설정·역할·평가 원칙은 이 README가 기준이다.
 
 ## 목표와 학습의 연결
 
@@ -43,7 +50,7 @@ A의 [HotpotQA 인계 데이터와 채점 명세](data/hotpotqa_study/README.md)
 |---|---|
 | 데이터 | HotpotQA 영어 dev distractor에서 질문 300개 선택 |
 | 선택·분할 | `SHA256("42:" + question_id)` 오름차순, 개발 60개·최종 평가 240개 |
-| 검색 집합 | 선택된 질문의 후보 문단을 합치고 동일 문단만 병합. 문서 수는 데이터 준비 후 기록 |
+| 검색 집합 | 선택된 질문의 후보 문단을 합치고 동일 문단만 병합. 문서 수는 현재 2,973개 |
 | 문서·정답 | 제목·원본 문장 배열 유지. 지원 근거 제목·문장번호 검증 후 정답 문단 ID로 변환 |
 | 벡터 검색 | CPU, `sentence-transformers/all-MiniLM-L6-v2`, 정규화 벡터의 코사인 유사도 |
 | 긴 입력 | 254 WordPiece 토큰의 비중첩 창, 유효 토큰 수로 가중 평균 후 정규화 |
@@ -99,4 +106,17 @@ HotpotQA 일부를 합친 공통 문서 집합에서 주석된 지원 문단을 
 - [3주차 주간 보고서](docs/reports/week-03.md)
 - [초기 연구 일정](docs/research-plan.md)
 
-저장소의 기존 PageRank 코드는 팀의 기존 연구 자료다. 후속 검색 기능의 완료 여부는 별도로 확인한다.
+- [초보자용 프로젝트 설명서](docs/index.html) 및 [초기 3번 담당 안내](docs/role-03.html)
+- [통합·평가 실행기](integration/README.md): 합성 데모, 백엔드 규격, 연구 계획과의 차이
+- [커밋된 그래프 파일럿](data/prepared/README.md): 데이터·실행·PPR 입력 규격
+
+저장소 루트에서 다음과 같이 확인한다. 데모는 표준 라이브러리만 사용하며 전체 테스트와 파일럿은 NumPy·SciPy가 필요하다.
+
+```sh
+python -m pip install -r review_pagerank/requirements.txt
+python -m unittest discover -v
+python -m integration.run --demo
+python graphrag_pilot.py
+```
+
+기존 PageRank 코드는 팀의 기존 연구 자료다. 새 파일럿 수치를 본실험 결과로 사용하지 않는다.
