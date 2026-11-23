@@ -8,6 +8,19 @@ from statistics import fmean
 from prepare_datasets import read_jsonl
 
 
+def score_ranking(ranked_document_ids, gold_doc_ids, k):
+    """Score a prefix; absent/failed rankings are supplied as an empty list."""
+    if isinstance(k, bool) or not isinstance(k, int) or k <= 0:
+        raise ValueError('k must be a positive integer')
+    gold = set(gold_doc_ids)
+    if not gold:
+        raise ValueError('gold evidence must not be empty')
+    top = list(dict.fromkeys(ranked_document_ids))[:k]
+    hits = len(gold.intersection(top))
+    return dict(recall=hits / len(gold), precision=hits / k,
+                all_evidence_rate=float(hits == len(gold)))
+
+
 def read_by_id(path):
     rows = {}
     for row in read_jsonl(path):
@@ -60,12 +73,9 @@ def main():
         selected = [qid for qid in queries if category == "all" or types[qid] == category]
         scores = {}
         for k in (1, 2, 5, 10):
-            hits = [len(gold[qid].intersection(rankings.get(qid, [])[:k])) for qid in selected]
-            scores[k] = {
-                "recall": fmean(hit / len(gold[qid]) for qid, hit in zip(selected, hits)),
-                "precision": fmean(hit / k for hit in hits),
-                "all_evidence_rate": fmean(hit == len(gold[qid]) for qid, hit in zip(selected, hits)),
-            }
+            per_query = [score_ranking(rankings.get(qid, []), gold[qid], k) for qid in selected]
+            scores[k] = {name: fmean(row[name] for row in per_query)
+                         for name in ('recall', 'precision', 'all_evidence_rate')}
         result[category] = {"questions": len(selected),
                             "missing_rankings": sum(qid not in rankings for qid in selected),
                             "metrics_at_k": scores}
