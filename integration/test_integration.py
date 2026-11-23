@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from integration.evaluate import recall_at_k, summarize
+from integration.evaluate import recall_at_k, summarize_common_success
 from integration.run import answer, main, retrieve, validate_inputs, validate_results
 
 
@@ -23,7 +23,7 @@ class EvaluationTests(unittest.TestCase):
                 for q in ['complete', 'missing', 'failed'] for m, score in [('vector', .5), ('ppr', 1)] for i in range(2)]
         rows = [r for r in rows if not (r['query_id'] == 'missing' and r['method'] == 'ppr' and r['repeat_index'] == 1)]
         next(r for r in rows if r['query_id'] == 'failed' and r['method'] == 'vector')['status'] = 'error'
-        summary, valid = summarize(rows, ['complete', 'missing', 'failed'], {q: ['A'] for q in ['complete', 'missing', 'failed']}, 2)
+        summary, valid = summarize_common_success(rows, ['complete', 'missing', 'failed'], {q: ['A'] for q in ['complete', 'missing', 'failed']}, 2)
         self.assertEqual(valid, ['complete'])
         self.assertEqual([s['mean_recall'] for s in summary], [.5, 1])
         self.assertEqual([s['failed_attempts'] for s in summary], [1, 1])
@@ -82,16 +82,16 @@ class EvaluationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             documents, questions = root / 'docs.jsonl', root / 'questions.jsonl'
-            documents.write_text(json.dumps({'doc_id': '문서A', 'text': '본문'}, ensure_ascii=False) + '\n')
-            questions.write_text(json.dumps({'query_id': '질문1', 'question': '질문?', 'gold_doc_ids': ['문서A']}, ensure_ascii=False) + '\n')
+            documents.write_text(json.dumps({'doc_id': '문서A', 'text': '본문'}, ensure_ascii=False) + '\n', encoding='utf-8')
+            questions.write_text(json.dumps({'query_id': '질문1', 'question': '질문?', 'gold_doc_ids': ['문서A']}, ensure_ascii=False) + '\n', encoding='utf-8')
             with patch('integration.run.importlib.import_module', return_value=Module()):
-                run = main(['--documents', str(documents), '--questions', str(questions), '--backend', 'custom', '--k', '1', '--candidate-count', '1', '--warmup', '0', '--repeats', '1', '--output', tmp])
-            rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text().splitlines()]
-            answers = [json.loads(x) for x in (run / 'answers.jsonl').read_text().splitlines()]
-            self.assertEqual([x['status'] for x in rows], ['ok', 'ppr_not_converged'])
-            self.assertEqual([x['status'] for x in answers], ['error', 'retrieval_failed'])
-            self.assertNotIn('private', (run / 'answers.jsonl').read_text())
-            self.assertIn(',0,,', (run / 'summary.csv').read_text())
+                run = main(['--documents', str(documents), '--questions', str(questions), '--backend', 'custom', '--k', '1', '--ks', '1', '--candidate-count', '1', '--warmup', '0', '--repeats', '1', '--output', tmp])
+            rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text(encoding='utf-8').splitlines()]
+            answers = [json.loads(x) for x in (run / 'answers.jsonl').read_text(encoding='utf-8').splitlines()]
+            self.assertEqual({x['method']: x['status'] for x in rows}, {'vector': 'ok', 'ppr': 'ppr_not_converged'})
+            self.assertEqual({x['method']: x['status'] for x in answers}, {'vector': 'error', 'ppr': 'retrieval_failed'})
+            self.assertNotIn('private', (run / 'answers.jsonl').read_text(encoding='utf-8'))
+            self.assertTrue((run / 'failed_times.jsonl').read_text(encoding='utf-8'))
 
     def test_generation_does_not_repeat_with_search_measurements(self):
         from integration.demo import DemoBackend
@@ -102,20 +102,21 @@ class EvaluationTests(unittest.TestCase):
                     backend, 'generate_answer', wraps=backend.generate_answer) as generate:
                 run = main(['--demo', '--repeats', str(repeats), '--output', tmp])
                 self.assertEqual(generate.call_count, 4)
-                rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text().splitlines()]
+                rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text(encoding='utf-8').splitlines()]
                 self.assertEqual(len(rows), 4 * repeats)
 
     def test_demo_end_to_end(self):
         with tempfile.TemporaryDirectory() as tmp:
             run = main(['--demo', '--warmup', '0', '--repeats', '2', '--output', tmp])
-            rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text().splitlines()]
-            answers = [json.loads(x) for x in (run / 'answers.jsonl').read_text().splitlines()]
+            rows = [json.loads(x) for x in (run / 'per_query.jsonl').read_text(encoding='utf-8').splitlines()]
+            answers = [json.loads(x) for x in (run / 'answers.jsonl').read_text(encoding='utf-8').splitlines()]
             self.assertEqual(len(rows), 8)
             self.assertEqual(len(answers), 4)
             self.assertTrue(all(x['repeat_index'] == 0 for x in answers))
             self.assertTrue(all(x['status'] == 'ok' for x in rows + answers))
-            self.assertTrue(json.loads((run / 'config.json').read_text())['demo_is_synthetic'])
-            self.assertIn('common_valid_queries', (run / 'summary.csv').read_text())
+            self.assertTrue(json.loads((run / 'config.json').read_text(encoding='utf-8'))['demo_is_synthetic'])
+            self.assertIn('mean_precision', (run / 'summary.csv').read_text(encoding='utf-8'))
+            self.assertIn('diagnostic_common_success_only', (run / 'diagnostic_common_success.csv').read_text(encoding='utf-8'))
             self.assertTrue((run / 'cases.md').exists())
             second = main(['--demo', '--warmup', '0', '--repeats', '1', '--output', tmp])
             self.assertNotEqual(run, second)
