@@ -1,0 +1,96 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "study_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "handoff_revision": "9a53d751e60e6dd34f2443711d44d5b09389f89a",
+  "artifact_sha256": {
+    "handoff_onnx": {
+      "model": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "tokenizer": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    "study_revision_onnx": {
+      "model": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "tokenizer": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    }
+  },
+  "study_source_sha256": {
+    "study_backend.py": "8a8f957cb5e01e241edf3e8cd3029f26e47d53735fa67d9dba31bfc80c899a5f",
+    "study-models.json": "de71c9c790e31e2bf90816aeec84c3d43204b701d0f90a3e14f866bf6599d203"
+  },
+  "input_sha256": {
+    "documents.jsonl": "7636c29725d6660994b7b229262be4d671d6eaff507d0bd5476ecced6a692169",
+    "handoff_queries.jsonl": "f1d385101184a6206830ba63566dee18863f5efb2dcf934f99f83fdf23fa4e72"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.24.0",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.4.0"
+  },
+  "documents": 2973,
+  "questions": 20,
+  "fixture_content_tokens": {
+    "short": 8,
+    "two_windows": 261,
+    "three_windows": 518
+  },
+  "tolerances": {
+    "vector_l2": 0.0001,
+    "absolute_score_delta": 1e-05
+  },
+  "study_vs_handoff": {
+    "fixtures_vector_l2": {
+      "short": 7.555677211251398e-07,
+      "two_windows": 2.482246382486528e-07,
+      "three_windows": 4.764843758871871e-07
+    },
+    "max_document_vector_l2": 1.0302831465369358e-06,
+    "max_query_vector_l2": 6.957800253848156e-07,
+    "max_absolute_score_delta": 2.7596020657494336e-07,
+    "within_numeric_tolerance": true,
+    "exact_top_k_order_matches": {
+      "1": 20,
+      "2": 20,
+      "5": 20,
+      "10": 20
+    },
+    "changed_top10": {}
+  },
+  "same_revision_pytorch_vs_onnx": {
+    "fixtures_vector_l2": {
+      "short": 7.555677211251398e-07,
+      "two_windows": 2.482246382486528e-07,
+      "three_windows": 4.764843758871871e-07
+    },
+    "max_document_vector_l2": 1.0302831465369358e-06,
+    "max_query_vector_l2": 6.957800253848156e-07,
+    "max_absolute_score_delta": 2.7596020657494336e-07,
+    "within_numeric_tolerance": true,
+    "exact_top_k_order_matches": {
+      "1": 20,
+      "2": 20,
+      "5": 20,
+      "10": 20
+    },
+    "changed_top10": {}
+  },
+  "onnx_revision_comparison": {
+    "fixtures_vector_l2": {
+      "short": 0.0,
+      "two_windows": 0.0,
+      "three_windows": 0.0
+    },
+    "max_document_vector_l2": 0.0,
+    "max_query_vector_l2": 0.0,
+    "max_absolute_score_delta": 0.0,
+    "within_numeric_tolerance": true,
+    "exact_top_k_order_matches": {
+      "1": 20,
+      "2": 20,
+      "5": 20,
+      "10": 20
+    },
+    "changed_top10": {}
+  }
+}

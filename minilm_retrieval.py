@@ -16,15 +16,17 @@ BATCH_SIZE = 16
 
 
 class MiniLMEncoder:
-    def __init__(self):
+    def __init__(self, revision=MODEL_REVISION):
         from huggingface_hub import hf_hub_download
         from onnxruntime import InferenceSession, SessionOptions
         from tokenizers import Tokenizer
 
         def download(filename):
-            return hf_hub_download(MODEL_ID, filename, revision=MODEL_REVISION)
+            return hf_hub_download(MODEL_ID, filename, revision=revision)
 
-        self.tokenizer = Tokenizer.from_file(download("tokenizer.json"))
+        self.tokenizer_path = Path(download("tokenizer.json"))
+        self.model_path = Path(download("onnx/model.onnx"))
+        self.tokenizer = Tokenizer.from_file(str(self.tokenizer_path))
         self.tokenizer.no_truncation()
         self.tokenizer.no_padding()
         self.cls_id, self.sep_id, self.pad_id = (
@@ -33,7 +35,7 @@ class MiniLMEncoder:
         options = SessionOptions()
         options.intra_op_num_threads = 4
         self.session = InferenceSession(
-            download("onnx/model.onnx"), sess_options=options, providers=["CPUExecutionProvider"]
+            str(self.model_path), sess_options=options, providers=["CPUExecutionProvider"]
         )
 
     def encode(self, texts):

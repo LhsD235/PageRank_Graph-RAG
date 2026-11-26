@@ -22,6 +22,8 @@ python -X utf8 evaluate_hotpot_retrieval.py data/hotpotqa_study path/to/rankings
 
 ## MiniLM 벡터 검색 실행
 
+이 명령은 `Hyeonseop`의 ONNX 인계 검증 경로를 실행한다. 팀 본실험 재현에는 `main`의 동결된 PyTorch 백엔드를 사용한다. 두 구현의 차이와 비교 절차는 [MiniLM 검색 구현 비교](../../docs/minilm-runtime-comparison.md)에 있다.
+
 저장소 루트에서 다음 명령으로 인계용 20문항의 벡터 검색 순위를 생성하고 채점한다.
 
 ```powershell
