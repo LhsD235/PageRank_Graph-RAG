@@ -19,3 +19,19 @@ python -X utf8 evaluate_hotpot_retrieval.py data/hotpotqa_study path/to/rankings
 ```
 
 검색 결과는 질의마다 `{"id":"질문 ID","ranked_document_ids":["문단 ID","문단 ID"]}` 형식의 한 행으로 전달한다. 채점기는 k=1·2·5·10에서 Recall, Precision 및 모든 근거 회수율을 질의별로 계산해 평균하고 질문 유형별 결과도 출력한다. 검색 결과가 누락된 질문의 지표는 0으로 집계한다.
+
+## MiniLM 벡터 검색 실행
+
+이 명령은 `Hyeonseop`의 ONNX 인계 검증 경로를 실행한다. 팀 본실험 재현에는 `main`의 동결된 PyTorch 백엔드를 사용한다. 두 구현의 차이와 비교 절차는 [MiniLM 검색 구현 비교](../../docs/minilm-runtime-comparison.md)에 있다.
+
+저장소 루트에서 다음 명령으로 인계용 20문항의 벡터 검색 순위를 생성하고 채점한다.
+
+```powershell
+python -m pip install -r requirements-retrieval.txt
+python -X utf8 minilm_retrieval.py data/hotpotqa_study results/minilm_handoff_rankings.jsonl --split handoff
+python -X utf8 evaluate_hotpot_retrieval.py data/hotpotqa_study results/minilm_handoff_rankings.jsonl --split handoff
+```
+
+최초 실행에 공식 MiniLM ONNX 모델과 토크나이저를 받는다. 모델 리비전은 `minilm_retrieval.py`에 고정했다. 입력을 WordPiece 254개씩 나눠 각 창에서 패딩을 제외한 평균 벡터를 구한다. 창별 실제 토큰 수로 가중 평균 후 L2 정규화한다. 코사인 유사도로 상위 10개를 정렬하며 동점은 문서 ID 오름차순이다.
+
+통합 백엔드는 문서마다 `doc_id`와 `text`를 갖는 목록으로 `MiniLMSearch(documents)`를 생성하고, 객체의 `vector_search(question, candidate_count)`를 호출할 수 있다. 반환값은 순위 순서의 `[{"doc_id": "...", "score": 0.82}, ...]`다. CLI는 결과를 독립 채점기가 읽는 형식으로 저장한다.
