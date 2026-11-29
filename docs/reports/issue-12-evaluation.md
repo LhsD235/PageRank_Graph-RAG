@@ -1,7 +1,9 @@
 # 이슈 #12 최종 평가 분석·제출물 초안
 
-작성: 2026-11-28  
-기준 코드: `main` `72afcf520c4b17253c692bdd9ad4c0dfe65ff221` (PR #13 병합 후)  
+작성: 2026-11-28
+
+기준 코드: `main` `72afcf520c4b17253c692bdd9ad4c0dfe65ff221` (PR #13 병합 후)
+
 원시 자료: [이슈 #14 공유 릴리스](https://github.com/LhsD235/PageRank_Graph-RAG/releases/tag/pr9-final-240-artifacts-20261123)
 
 2026-11-30 검토: 최신 `main` `f48cabea609eee5124ed25f1d709f99f0e240140`을 반영했다. 위 기준 코드는 최종 평가 당시 보고서의 기준이며 최신 코드에서 평가를 다시 실행했다는 뜻은 아니다.
