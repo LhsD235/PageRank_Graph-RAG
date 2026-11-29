@@ -109,6 +109,7 @@ HotpotQA 일부를 합친 공통 문서 집합에서 주석된 지원 문단을 
 - [PageRank 벤치마크 실행 안내](docs/pagerank-benchmark.md)
 - [기존 PageRank 구현 파일](review_pagerank/)
 - [3주차 주간 보고서](docs/reports/week-03.md)
+- [이슈 #12 최종 평가 분석·제출물 초안](docs/reports/issue-12-evaluation.md)
 - [초기 연구 일정](docs/research-plan.md)
 
 - [초보자용 프로젝트 설명서](docs/index.html) 및 [초기 3번 담당 안내](docs/role-03.html)
