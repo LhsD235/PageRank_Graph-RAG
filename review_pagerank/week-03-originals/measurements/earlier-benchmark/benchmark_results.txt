@@ -1,0 +1,18 @@
+PageRank Dense / CSR / CSC enhanced experiment
+Date: 2026-10-05 (Asia/Seoul)
+
+Validation run
+- Vertices: 500, 1,000, 2,000
+- Densities: 0.1%, 1%, 10%, 50%
+- Independent graph samples per condition: 3
+- Timing repetitions per graph and format: 5
+- Format-build repetitions: 3
+- Detailed output rows: 216
+- Aggregated summary rows: 24
+- All converged-mode runs reached tolerance 1e-10.
+- Cross-format errors were at floating-point rounding scale.
+
+Winner classifications can vary slightly across runs when timing IQRs overlap.
+Use pagerank_experiment_summary.csv for the current aggregated median/Q1/Q3 analysis and
+pagerank_experiment_results.csv for per-graph details, seeds, residuals, build
+timings, and convergence status.

@@ -1,0 +1,37 @@
+{
+  "experiment": "main",
+  "sizes": [
+    2000
+  ],
+  "densities": [
+    0.0
+  ],
+  "norms": [
+    "l1",
+    "l2",
+    "linf"
+  ],
+  "tolerance": 1e-10,
+  "tolerances": [
+    1e-10
+  ],
+  "fixed_iterations": 20,
+  "max_iterations": 1,
+  "damping": 0.85,
+  "repeats": 1,
+  "graph_samples": 1,
+  "build_repeats": 1,
+  "seed": 7,
+  "top_k": 10,
+  "reference_tolerance": 1e-14,
+  "reference_max_iterations": 10000,
+  "max_dense_mib": 512.0,
+  "max_estimated_mib": 8192.0,
+  "output_dir": "outputs\\validation_plan\\crossover",
+  "verbose_output": false,
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "numba": "0.61.2",
+  "platform": "Windows-11-10.0.26200-SP0"
+}
