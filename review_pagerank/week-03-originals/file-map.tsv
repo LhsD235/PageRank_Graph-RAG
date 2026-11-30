@@ -1,0 +1,52 @@
+attached_filename	archive_path
+README.md	source/README.md
+requirements.txt	source/requirements.txt
+pagerank_benchmark.py	source/pagerank_benchmark.py
+pagerank_study.py	source/pagerank_study.py
+run_benchmark.ps1	source/run_benchmark.ps1
+run_study_plan.ps1	source/run_study_plan.ps1
+show_results.py	source/show_results.py
+test_pagerank.py	source/test_pagerank.py
+benchmark_results.txt	measurements/earlier-benchmark/benchmark_results.txt
+pagerank_experiment_results.csv	measurements/earlier-benchmark/pagerank_experiment_results.csv
+pagerank_experiment_summary.csv	measurements/earlier-benchmark/pagerank_experiment_summary.csv
+main_details.csv	measurements/initial-main/main_details.csv
+main_summary.csv	measurements/initial-main/main_summary.csv
+settings.json	measurements/initial-main/settings.json
+norm_details.csv	measurements/initial-norm/norm_details.csv
+norm_summary.csv	measurements/initial-norm/norm_summary.csv
+settings (1).json	measurements/initial-norm/settings.json
+main_details (2).csv	measurements/crossover/main_details.csv
+main_summary (3).csv	measurements/crossover/main_summary.csv
+settings (4).json	measurements/crossover/settings.json
+main_details (5).csv	measurements/density-alternate/main_details.csv
+main_summary (6).csv	measurements/density-alternate/main_summary.csv
+settings (7).json	measurements/density-alternate/settings.json
+main_details (8).csv	measurements/density/main_details.csv
+main_summary (9).csv	measurements/density/main_summary.csv
+settings (10).json	measurements/density/settings.json
+norm_details (11).csv	measurements/norm/norm_details.csv
+norm_summary (12).csv	measurements/norm/norm_summary.csv
+settings (13).json	measurements/norm/settings.json
+norm_details (14).csv	measurements/norm-alternate/norm_details.csv
+norm_summary (15).csv	measurements/norm-alternate/norm_summary.csv
+settings (16).json	measurements/norm-alternate/settings.json
+main_details (17).csv	measurements/scale-alternate/main_details.csv
+main_summary (18).csv	measurements/scale-alternate/main_summary.csv
+settings (19).json	measurements/scale-alternate/settings.json
+main_details (20).csv	measurements/scale/main_details.csv
+main_summary (21).csv	measurements/scale/main_summary.csv
+settings (22).json	measurements/scale/settings.json
+main_details (23).csv	measurements/validation/main_details.csv
+main_summary (24).csv	measurements/validation/main_summary.csv
+norm_details (25).csv	measurements/validation/norm_details.csv
+norm_summary (26).csv	measurements/validation/norm_summary.csv
+settings (27).json	measurements/validation/settings.json
+main_details (28).csv	measurements/validation-failure/main_details.csv
+main_summary (29).csv	measurements/validation-failure/main_summary.csv
+norm_details (30).csv	measurements/validation-failure/norm_details.csv
+norm_summary (31).csv	measurements/validation-failure/norm_summary.csv
+settings (32).json	measurements/validation-failure/settings.json
+main_details (33).csv	measurements/validation-empty-graph/main_details.csv
+main_summary (34).csv	measurements/validation-empty-graph/main_summary.csv
+settings (35).json	measurements/validation-empty-graph/settings.json

@@ -1,0 +1,43 @@
+{
+  "experiment": "main",
+  "sizes": [
+    2000,
+    4000,
+    6000,
+    8000
+  ],
+  "densities": [
+    0.001,
+    0.01,
+    0.1,
+    0.5
+  ],
+  "norms": [
+    "l1",
+    "l2",
+    "linf"
+  ],
+  "tolerance": 1e-10,
+  "tolerances": [
+    1e-10
+  ],
+  "fixed_iterations": 20,
+  "max_iterations": 100,
+  "damping": 0.85,
+  "repeats": 3,
+  "graph_samples": 3,
+  "build_repeats": 3,
+  "seed": 7,
+  "top_k": 10,
+  "reference_tolerance": 1e-14,
+  "reference_max_iterations": 10000,
+  "max_dense_mib": 512.0,
+  "max_estimated_mib": 8192.0,
+  "output_dir": "C:\\Users\\lhs71\\Documents\\Codex\\2026-09-29\\new-chat-2\\outputs\\results",
+  "verbose_output": false,
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "numba": "0.61.2",
+  "platform": "Windows-11-10.0.26200-SP0"
+}
