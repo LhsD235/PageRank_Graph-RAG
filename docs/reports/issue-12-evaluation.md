@@ -2,6 +2,8 @@
 
 작성: 2026-11-28
 
+[검색 품질과 검색 시간 그래프로 보기](./week-03-rerun-visualization-2026-12-01.html#rag-results) · [별도 Luna 답변 생성 20문항 파일럿](./luna-hotpotqa-pilot-2026-12-01.md)
+
 기준 코드: `main` `72afcf520c4b17253c692bdd9ad4c0dfe65ff221` (PR #13 병합 후)
 
 원시 자료: [이슈 #14 공유 릴리스](https://github.com/LhsD235/PageRank_Graph-RAG/releases/tag/pr9-final-240-artifacts-20261123)
@@ -16,7 +18,7 @@
 
 추가 독립 검토에서 1,440개 기록 각각의 정답 ID를 동봉 정답과 대조하고, 순위에서 k별 Recall·Precision·전체 근거 회수 여부를 다시 계산해 기록값과 비교했다. 질문 유형별 개선·동일·악화 수, 시드 분포와 아래 두 사례의 문서 순위도 일치했다.
 
-PR #13은 MiniLM ONNX/PyTorch 20개 인계 질문의 런타임 동등성 검증이며, 이슈 #12의 최종 240문항 분석을 대신하지 않는다. 분석에 필요한 원시 자료 공유는 #14에서 완료되었다. 이번 분석은 이미 동결된 기록의 사후 집계이며 설정을 조정하거나 실험을 다시 실행하지 않았다.
+PR #13은 MiniLM ONNX/PyTorch 20개 인계 질문의 런타임 동등성 검증이며, 이슈 #12의 최종 240문항 분석을 대신하지 않는다. 최종 240문항 분석은 동결 기록의 사후 집계이고 다시 실행하지 않았다. 별도의 3주차 Dense·CSR·CSC 성능 실험 전체 재측정은 [재측정 보고서](./week-03-rerun-2026-12-01.md)에 기록했다.
 
 ## 보고 지표 재계산
 
@@ -118,7 +120,9 @@ HotpotQA에서 구성한 2,973개 공통 문단과 최종 240개 질문에서 �
 
 ## 기존 PageRank 원본 테스트 6개 재현
 
-공유 ZIP의 `source_snapshot/review_pagerank/`에는 현재 벤치마크 구현만 있고 원본 `test_pagerank.py` 6개, 원래 프리셋 및 CSV는 포함되지 않았다. 저장소의 [PageRank 벤치마크 안내](../pagerank-benchmark.md)도 원본 테스트 자료를 별도 자료로 명시한다. 따라서 원본 6개 재현은 **미완료(원본 자료 미확보)**다. 현재 테스트나 벤치마크로 원본 재현을 대체했다고 주장하지 않는다.
+원본은 2026-12-01 [커밋 `5450ee4`](https://github.com/LhsD235/PageRank_Graph-RAG/tree/5450ee4f2aba4567dfe800b7088eca8db1bacafa/review_pagerank/week-03-originals)에 보관되었다. 이 커밋의 분리된 작업 트리에서 `python3 -m unittest -v test_pagerank`를 실행해 **6개 테스트 모두 통과**했다 (Python 3.13.5, NumPy 2.2.6, SciPy 1.17.1, Numba 0.61.2). 규모·밀도·Crossover 요약값과 Norm 표의 반복 수·기준 L1 오차를 보관된 CSV와 대조했으며 보고서의 반올림 값과 일치했다.
+
+2026-12-01에는 원본 프리셋대로 규모·밀도·Norm·전환 구간도 모두 다시 실행했다. 현재 환경의 상세 결과와 과거 Windows 실행과의 비교는 [전체 재측정 보고서](./week-03-rerun-2026-12-01.md)를 참조한다. 새 macOS/M4 측정은 과거 Python 3.12.14·SciPy 1.15.3·Windows 결과를 대체하지 않는다.
 
 ## 재현 자료와 남은 제출 작업
 
