@@ -73,7 +73,7 @@ W의 행은 출발점, 열은 도착점이다. 연결이 있는 행은 합 1, da
 
 ## 평가 순서와 원칙
 
-1. **기존 코드 확인:** PageRank 원본과 원래 테스트 6개를 확보해 재현한다. 기존 확인 시 첨부 다운로드가 404였으므로 재현 여부는 미확인이다.
+1. **기존 코드 확인·전체 재측정 [완료]:** [원본 코드·테스트·실험 CSV](https://github.com/LhsD235/PageRank_Graph-RAG/tree/5450ee4f2aba4567dfe800b7088eca8db1bacafa/review_pagerank/week-03-originals)의 테스트 6개가 통과했고 규모·밀도·Norm·전환 구간을 현재 환경에서 재측정했다. [재측정 결과](docs/reports/week-03-rerun-2026-12-01.md)는 당시 Windows 수치와 구분해 해석한다.
 2. **개발 60개로 구현·검증:** 초기 20개 예제로 연동하고 개발 세트에서 오류를 수정한다. 정답은 평가에만 사용하며 임베딩·그래프·시드에 전달하지 않는다.
 3. **설정 동결:** 데이터·모델 revision·패키지·검색 설정을 기록하고 고정한다.
 4. **최종 240개 평가:** 질문별 Recall 평균, Precision, 전체 지원 근거 회수율, 질문 유형별 결과와 시드 회수율을 비교한다.
@@ -109,6 +109,7 @@ HotpotQA 일부를 합친 공통 문서 집합에서 주석된 지원 문단을 
 - [PageRank 벤치마크 실행 안내](docs/pagerank-benchmark.md)
 - [기존 PageRank 구현 파일](review_pagerank/)
 - [3주차 주간 보고서](docs/reports/week-03.md)
+- [이슈 #12 최종 평가 분석·제출물 초안](docs/reports/issue-12-evaluation.md)
 - [초기 연구 일정](docs/research-plan.md)
 
 - [초보자용 프로젝트 설명서](docs/index.html) 및 [초기 3번 담당 안내](docs/role-03.html)
