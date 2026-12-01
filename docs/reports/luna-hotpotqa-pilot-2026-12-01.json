@@ -1,0 +1,1190 @@
+{
+  "protocol": {
+    "pilot": "HotpotQA blinded paired answer-generation pilot",
+    "n_pairs": 20,
+    "sample_rule": "sort 240 query IDs by SHA256(\"blind-hotpotqa-pilot-v1:\" + id), take first 20; no gold fields used",
+    "ranking_rule": "frozen final run k=10, repeat_index=0; each arm gets exactly its method-ranked top 10 documents in rank order",
+    "arm_rule": "per-ID deterministic bit from SHA256(\"blind-arm-v1:\" + id) randomly maps methods to A/B; decoder separate",
+    "methods": [
+      "ppr",
+      "vector"
+    ],
+    "archive_sha256": "f7aa99e80d46d0888b4358195e931350d8564af934605c667fc3b240365eeca2",
+    "inputs": {
+      "A": {
+        "sha256": "65456f6d8b092f707e0503ce3929cff8ca7b6a210e1968c5c0e3ca0f4c225c73"
+      },
+      "B": {
+        "sha256": "12dedb582f9effe5e0b5003789abb2d589ef629a0715aa12ce1853a760e1e095"
+      }
+    },
+    "decode_map_sha256": "ceadc7b2756227532e1f3eb7e6265ef57f268fa5223509d7866ee9ad73811705",
+    "generator": "gpt-6-luna (two independent Codex agent sessions, one per blinded arm)",
+    "prompt": "Answer the question in English using only the supplied passages in this record. Give the shortest answer span that answers it (yes/no if applicable). If the passages do not support an answer, output noanswer. Cite the 1-based passage positions that directly support the answer; [] if noanswer.",
+    "answer_evaluator": "https://github.com/hotpotqa/hotpot/blob/master/hotpot_evaluate_v1.py"
+  },
+  "prediction_sha256": {
+    "A": "45380ab112ac4ddbe7786f2cf2e5a50e097dae7b3e51c2d692cc8ddd602b7e35",
+    "B": "3dfde3ab21fab457f4e6e738f42195686f62e747644f00459a60ed28ba363b6e"
+  },
+  "summary": {
+    "vector": {
+      "em_n": 14,
+      "f1_mean": 0.7666666666666666,
+      "both_retrieved_n": 14,
+      "both_cited_n": 12,
+      "abstained_n": 3
+    },
+    "ppr": {
+      "em_n": 12,
+      "f1_mean": 0.7,
+      "both_retrieved_n": 12,
+      "both_cited_n": 10,
+      "abstained_n": 3
+    },
+    "paired_em": {
+      "both": 11,
+      "only_vector": 3,
+      "only_ppr": 1,
+      "neither": 5
+    },
+    "same_ranked_context_n": 0
+  },
+  "questions": [
+    {
+      "id": "5ab32fc355429969a97a80fa",
+      "question": "Was Vanderbilt University or Emory University founded first?",
+      "type": "comparison",
+      "gold_answer": "Emory University.",
+      "gold_doc_ids": [
+        "019bb96a90eb00d616c6370f3bccc596116c5b8379382a9ac18daf65ed3c555b",
+        "838d1df3dcabe86e6ad7a9c5f46f0b4c2ae26e1bec5687db54b34031e4396b9b"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "Emory University",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "838d1df3dcabe86e6ad7a9c5f46f0b4c2ae26e1bec5687db54b34031e4396b9b",
+          "019bb96a90eb00d616c6370f3bccc596116c5b8379382a9ac18daf65ed3c555b",
+          "8e4f024f8513042e7d735568e83bec2ad90730c4843400e518089b84c32c9a01",
+          "d92f2247f0545775dd91883a80afbcfff5be5937dda6807186208ada7c398ae0",
+          "2847d42d76832bd6936de83e1683f1b659f7c93c8f8fb0a21c3835acdae83528",
+          "4937974f7ff771cfbb5723bd0c50f36cc2caf1727e61b98312b0c42ad360d962",
+          "9e62a02f44d1af6e78de560c01a71d94e7b83ed9a1c73966c8c492713c8301d8",
+          "b6374624b94f491b0c0d6be1a2caedf7f143f0053ae4b464e2692e62873e2ace",
+          "136d720ec4a99982fddf29b86593cc6f6583f58e19c419443bf4fc2716a0a3c7",
+          "65bb371072b92965799e95cf40ebfceafc041fa38d209a154a488f8aa0d6ea9a"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Emory University",
+        "citation_ranks": [
+          2,
+          5
+        ],
+        "ranked_doc_ids": [
+          "2847d42d76832bd6936de83e1683f1b659f7c93c8f8fb0a21c3835acdae83528",
+          "838d1df3dcabe86e6ad7a9c5f46f0b4c2ae26e1bec5687db54b34031e4396b9b",
+          "8e4f024f8513042e7d735568e83bec2ad90730c4843400e518089b84c32c9a01",
+          "d92f2247f0545775dd91883a80afbcfff5be5937dda6807186208ada7c398ae0",
+          "019bb96a90eb00d616c6370f3bccc596116c5b8379382a9ac18daf65ed3c555b",
+          "34163fa743b223ea0d6a2a26c8ddce08ed1264683a834cf1fd553b545099b6dc",
+          "4937974f7ff771cfbb5723bd0c50f36cc2caf1727e61b98312b0c42ad360d962",
+          "3ccd690dfaeaa4e4d6a5a45c655d01d9e5b3cd3269fa805d2f9ff8012a174f04",
+          "b6374624b94f491b0c0d6be1a2caedf7f143f0053ae4b464e2692e62873e2ace",
+          "a4ca5c5a4eda112e51f06d9651a3b8f8921e791edf93c3107198d6687d611127"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5a88658955429938390d3f47",
+      "question": "Rostker v. Goldberg held that the practice of what way of filling armed forces vacancies was consitutional?",
+      "type": "bridge",
+      "gold_answer": "Conscription",
+      "gold_doc_ids": [
+        "70d40357113e5a6af0164cf148ebcdb1864db03b76be0d81f2da8a153d3e4b01",
+        "a6529926c714f8c2736ac3dbebd4c52dc5cdcbd2ef778bb3db5416d67ae4a2be"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "requiring only men to register for the draft",
+        "citation_ranks": [
+          1
+        ],
+        "ranked_doc_ids": [
+          "a6529926c714f8c2736ac3dbebd4c52dc5cdcbd2ef778bb3db5416d67ae4a2be",
+          "511b0607ec959dff720ef5570287fe2dee1058568221f2b59609ead17e3ac5ef",
+          "87f5b4dcaa22d9e0f3041ef3254779d33379cf9b85452040a81ff48f711f87db",
+          "a10455df0647dfd57bea58cf4bbb370da3a8aa08819375f025a3e3375a43fd93",
+          "3d978a6e54c16eaec9183391c13f0d94d689f23b88c2b33983af2fb0461a6095",
+          "0ca19c2f037082e167982ffb1fcdddc4df1a3ec64e527b885f1fdf5c66f5e574",
+          "632196694a61e27361bb5d656ab573d6dd1fab6cc5a502a517390758e4583efb",
+          "8774609983e9f116b644a6c1a88fb5da60e7a4daa80fffd1173250ed28c0db13",
+          "8f5998571373d9f2fff0299cf2837c4f9fda3af82e49fa4aa2a9b9e1f29c8312",
+          "3fdc3a976a2aea6836eaf9d35ee33d77eb3ee8f5351dc7638b073135fe7eb2d6"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "requiring only men to register for the draft",
+        "citation_ranks": [
+          4
+        ],
+        "ranked_doc_ids": [
+          "87f5b4dcaa22d9e0f3041ef3254779d33379cf9b85452040a81ff48f711f87db",
+          "a10455df0647dfd57bea58cf4bbb370da3a8aa08819375f025a3e3375a43fd93",
+          "3d978a6e54c16eaec9183391c13f0d94d689f23b88c2b33983af2fb0461a6095",
+          "a6529926c714f8c2736ac3dbebd4c52dc5cdcbd2ef778bb3db5416d67ae4a2be",
+          "511b0607ec959dff720ef5570287fe2dee1058568221f2b59609ead17e3ac5ef",
+          "c1d0c5f2701b98f2d708d0bf76090f69c596ff0162a3988cd177c0049020ffae",
+          "ff5e97d0d04919ba1729e54a3b048083eb4b578b06350c610bec53aad4b8cfc0",
+          "15fc2ce3c88349d4609be3a363933054122cad304ee20dc9c8ae1751ca66f746",
+          "1a89c276106f37337bc8b87020442afb8c7d0f8dd2582859e0e9f84efe353238",
+          "8f5998571373d9f2fff0299cf2837c4f9fda3af82e49fa4aa2a9b9e1f29c8312"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5a773ae055429972597f14b0",
+      "question": "What actress with the last name Saravanan starred in the 2004 Tamil film Arul?",
+      "type": "bridge",
+      "gold_answer": "Jyothika Saravanan",
+      "gold_doc_ids": [
+        "304a4df18cb19c358640a5d1592ec1b1b9840502a3fd7be9952754abeb581d10",
+        "c2b4bb178b98c6265ed2d07a88e09fd6d42fc874b6ce8a5f9ebbc628068b6cd4"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "Jyothika Saravanan",
+        "citation_ranks": [
+          4,
+          5
+        ],
+        "ranked_doc_ids": [
+          "c08eba64322d204aab10a689371fe3281d75bdf65dae5bede2d0eb1d8a649428",
+          "46b7c4bcd8f3963393f86b1cdb9ad1411d5ad274833d43690b3e7d244a6a651f",
+          "af1e49a2e7f34fd191b54d9b1dff9e10f47a49508b0243e60408654263a38b50",
+          "c2b4bb178b98c6265ed2d07a88e09fd6d42fc874b6ce8a5f9ebbc628068b6cd4",
+          "304a4df18cb19c358640a5d1592ec1b1b9840502a3fd7be9952754abeb581d10",
+          "234c75b56d2edcd2f129b2d901ead12eb223e52845400b7f95e23c1f93e48da1",
+          "92b2ff4f719cf1d2ba222f3feb0836649bd9cb021beca1365b6c733daff1b081",
+          "bc4361adafa30efbfd332d23e8982b74fad0443b619f2bd752c287463072f92b",
+          "f5db49ff25cd80640ad0ee1dc52fc2d1c8fd3b2cdd16c678848d8d69293f797d",
+          "d0b9a4235f50088ccd030d7464fa3a77afab7087941aba58597d1b9bcdc34cc9"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "Jyothika Saravanan",
+        "citation_ranks": [
+          1,
+          3
+        ],
+        "ranked_doc_ids": [
+          "c2b4bb178b98c6265ed2d07a88e09fd6d42fc874b6ce8a5f9ebbc628068b6cd4",
+          "46b7c4bcd8f3963393f86b1cdb9ad1411d5ad274833d43690b3e7d244a6a651f",
+          "304a4df18cb19c358640a5d1592ec1b1b9840502a3fd7be9952754abeb581d10",
+          "c08eba64322d204aab10a689371fe3281d75bdf65dae5bede2d0eb1d8a649428",
+          "af1e49a2e7f34fd191b54d9b1dff9e10f47a49508b0243e60408654263a38b50",
+          "9dc25ad4f1bb0c3d02ffa4f45667249865e721899eb85b396e261326c0cf3e0a",
+          "92b2ff4f719cf1d2ba222f3feb0836649bd9cb021beca1365b6c733daff1b081",
+          "e0bd5bc275010bd1f6734cccf3f90f469c17676c82db498877a1320e1ef08b03",
+          "5f3a9a6783233a2fc53f8e47212f48c5cb419340a31d988b141ba2fe89e8acc9",
+          "7ad547f5839745bdb6cad8ae92348965f91287c2bb566fd87d8b4ffbec041fbb"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5ae6371155429929b0807af1",
+      "question": "Which of the music composed for Operation Amsterdam originated in the middle of the 19th century in Bohemia, now part of the Czech Republic?",
+      "type": "bridge",
+      "gold_answer": "Polka",
+      "gold_doc_ids": [
+        "976dbaa0ed06b0312d96e99619b637b67af18c1728f196ca6536f06b52cc80f6",
+        "a416fe0c46dfc967ff56d95ae1e901aac9c47536065aa84ce7f985e13889aab9"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "Polka",
+        "citation_ranks": [
+          1,
+          6
+        ],
+        "ranked_doc_ids": [
+          "a416fe0c46dfc967ff56d95ae1e901aac9c47536065aa84ce7f985e13889aab9",
+          "4497ec175c79762367aca1086bfdd8f89ffbeb87c76597dc3a61a07fc343f2cd",
+          "a358a81a4e3ddc75a8a12d48fe206a083e2a4c302a2d81a84bb162d952765e6a",
+          "d383f6118cb2d426be18006590d0d1ee66f27ba0ef279a0b92a6c79d0e901f3e",
+          "ed73cf2511b31f6c985a513c4a21eb03d6f2bd55997552f2a6455767a4f148c2",
+          "976dbaa0ed06b0312d96e99619b637b67af18c1728f196ca6536f06b52cc80f6",
+          "da06ab12bf29df12d64cfabed120ff13d2b3abd55e271d1cc727ccb786ca03fa",
+          "65c6b302e74520780f4351ea8eddb67f001b5b0568f8ec36b6970b94346d935e",
+          "443cb92397907b7c0fc87430e964fe3bbd7818c2fb9cd56c5d1e6cd57d5b0364",
+          "e698448a46b2d8be51497dbb23896387950da66bbe9ab5238f6e93704ffae603"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Amsterdam Polka",
+        "citation_ranks": [
+          1
+        ],
+        "ranked_doc_ids": [
+          "a416fe0c46dfc967ff56d95ae1e901aac9c47536065aa84ce7f985e13889aab9",
+          "ed73cf2511b31f6c985a513c4a21eb03d6f2bd55997552f2a6455767a4f148c2",
+          "a358a81a4e3ddc75a8a12d48fe206a083e2a4c302a2d81a84bb162d952765e6a",
+          "d383f6118cb2d426be18006590d0d1ee66f27ba0ef279a0b92a6c79d0e901f3e",
+          "4497ec175c79762367aca1086bfdd8f89ffbeb87c76597dc3a61a07fc343f2cd",
+          "6acdbca5b007deba70b994993aa9b5ba4eb587ef95501ee7580988a4ca9ee074",
+          "0441d485b84a81f0dc80214c9318b914b026be47b7c8e44f07568b3c04a411d6",
+          "d7a301ad12445645d1f3d1671ca4f634d91c8d0e117605cee13877021eb73ebc",
+          "e698448a46b2d8be51497dbb23896387950da66bbe9ab5238f6e93704ffae603",
+          "96d7acb6ed07b68af7991dfd0257f04f449cb5afaec5f48a38630ad945cc8077"
+        ],
+        "em": false,
+        "f1": 0.6666666666666666,
+        "both_retrieved": false,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5ab7bae95542993667793ff4",
+      "question": "Who did the Doncaster Belles play in the 1994 FA Women's Cup Final held at Glanford Park? ",
+      "type": "bridge",
+      "gold_answer": "Knowsley United Women",
+      "gold_doc_ids": [
+        "0048d5c8daff33ff9092225847c791e585c20eda0781abc3aef6a6bb553015b9",
+        "a6971e51992f52223c3d2c0db6deca5f6ccb60e05acd72a04d73d0b35f7bde2a"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "Knowsley United Women",
+        "citation_ranks": [
+          1
+        ],
+        "ranked_doc_ids": [
+          "0048d5c8daff33ff9092225847c791e585c20eda0781abc3aef6a6bb553015b9",
+          "26d9a31396884f7e5cc053e5eee16cfd720869b580a99bb855ba6d96fe07b269",
+          "7e92727db59ca1e1aa27448d166254e4d61fba750959c3149628c10b4cec9bfa",
+          "ddd71392876561d177993fdd3a847a54df8b5417d019cc4a1d1e6caa832bf819",
+          "9c049a52b4040c3e26d8af0ada395858af20bbc006d12e0fcbbb40b12484e9eb",
+          "39df80ad4cf2429eb135c2b86fb19fa7babf05b0161eb04b37fb566736878dec",
+          "303b096dda8fb8d7d5210936d8f1ebe0bae4a5c3795f5b98893912d2626ead0f",
+          "a2575d0a543a768a907074eb807f2c644ff2dfc92be29312546862c01cd79101",
+          "a6971e51992f52223c3d2c0db6deca5f6ccb60e05acd72a04d73d0b35f7bde2a",
+          "12ee4490038f5cb02f8147d13d18d477735a368ab294f7002428d19aa6ec2265"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": false
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Knowsley United Women",
+        "citation_ranks": [
+          2
+        ],
+        "ranked_doc_ids": [
+          "ddd71392876561d177993fdd3a847a54df8b5417d019cc4a1d1e6caa832bf819",
+          "0048d5c8daff33ff9092225847c791e585c20eda0781abc3aef6a6bb553015b9",
+          "7e92727db59ca1e1aa27448d166254e4d61fba750959c3149628c10b4cec9bfa",
+          "26d9a31396884f7e5cc053e5eee16cfd720869b580a99bb855ba6d96fe07b269",
+          "9c049a52b4040c3e26d8af0ada395858af20bbc006d12e0fcbbb40b12484e9eb",
+          "39df80ad4cf2429eb135c2b86fb19fa7babf05b0161eb04b37fb566736878dec",
+          "303b096dda8fb8d7d5210936d8f1ebe0bae4a5c3795f5b98893912d2626ead0f",
+          "a2575d0a543a768a907074eb807f2c644ff2dfc92be29312546862c01cd79101",
+          "810fd6d4900e995a0b8c7d99e2d3d0d8b813a43da0027a4ede986b776dfe460f",
+          "a6971e51992f52223c3d2c0db6deca5f6ccb60e05acd72a04d73d0b35f7bde2a"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5a8f157e554299458435d54d",
+      "question": "Tom Thumb Food & Pharmacy is part of the southern division of a grocery company based in what city?",
+      "type": "bridge",
+      "gold_answer": "Boise",
+      "gold_doc_ids": [
+        "7532e5a8d32cde156ca528d0998ee2ceae5bb18e9a99f3045d573949ead73b16",
+        "cea441ad09af1bf13294d8d4290932afc6e55695315dffaf66bd2c4dd55417e1"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "Boise, Idaho",
+        "citation_ranks": [
+          1,
+          6
+        ],
+        "ranked_doc_ids": [
+          "cea441ad09af1bf13294d8d4290932afc6e55695315dffaf66bd2c4dd55417e1",
+          "d74e9d847e64e10b47c207f28d38fcd2086ae97d995409c1657fb464e2837dec",
+          "b2642b8d616f8fca02928b5440a20d0407ff265b34c0e9e8926159f1772ef409",
+          "4b04ffb6be1e58cfdf8868ea06a05b8ad0d0458fc31f7d2b7e52c30d612c23ae",
+          "baf3684cedc58e406bd3ff502a42acac4f5c04503416a19d4bca6768f83e2b56",
+          "7532e5a8d32cde156ca528d0998ee2ceae5bb18e9a99f3045d573949ead73b16",
+          "800ebc361faa04925c6e307902d2c00e59cd3027c4380e048141d08465ffbc6c",
+          "2845521903e10e6f1ff2b2b932fb9e8be2ef6ba5af7bf0a200bbd6cc2935159e",
+          "24f4e466bfb0f43545a4a03a34ef97cd173229c84e4626c9de2ca581ab478c59",
+          "fbacc3570b1f640e121fb7b5afb14dad251dd8049dbdad2e1948425615b557dd"
+        ],
+        "em": false,
+        "f1": 0.6666666666666666,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Boise, Idaho",
+        "citation_ranks": [
+          3,
+          4
+        ],
+        "ranked_doc_ids": [
+          "b2642b8d616f8fca02928b5440a20d0407ff265b34c0e9e8926159f1772ef409",
+          "4b04ffb6be1e58cfdf8868ea06a05b8ad0d0458fc31f7d2b7e52c30d612c23ae",
+          "baf3684cedc58e406bd3ff502a42acac4f5c04503416a19d4bca6768f83e2b56",
+          "cea441ad09af1bf13294d8d4290932afc6e55695315dffaf66bd2c4dd55417e1",
+          "d74e9d847e64e10b47c207f28d38fcd2086ae97d995409c1657fb464e2837dec",
+          "a9ef0e85823813aca3c295a2be72fc28354b9629af819a173e5ad2ebacaab973",
+          "62b6f8696cb66323f87666303b3b1395facc6e913d81cb9646aff4960677a187",
+          "8aea16f7c10c48d6d98a24bc263f48e2eec3b9dfda22b1a24b03883eec7c22b4",
+          "3b004658074ba8d4b46d931ab4c8a294d492571d6dcd0ca3a095063a5f20a9a0",
+          "ad985d7004228ba7e6778836b86649f999460caebba29c8efbe4f49c29a0a869"
+        ],
+        "em": false,
+        "f1": 0.6666666666666666,
+        "both_retrieved": false,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5a877dd65542993e715abf79",
+      "question": "Were Halldór Laxness and Timothy Leary from the same country?",
+      "type": "comparison",
+      "gold_answer": "no",
+      "gold_doc_ids": [
+        "4b6f88f57a41b394efffc605f7cb9205c8f696b9f9fc5a997c45c0735be05cf3",
+        "882191e4a7aa59ea6a11485db81afa459a3f92dab08905db22d4536da3ed8ff7"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "noanswer",
+        "citation_ranks": [],
+        "ranked_doc_ids": [
+          "4b6f88f57a41b394efffc605f7cb9205c8f696b9f9fc5a997c45c0735be05cf3",
+          "f21699dcd3a4b127a423bf80ff509eb1651287e43516516b222de818317e9c1a",
+          "2dfc81fca2d3a39dda9b40043eb0f1568363b691826b8b9cccf72dbf90f5dce4",
+          "7d2de6c7691a0de72e344c47dd35a78a8d0d98150325e053c739be330504e22f",
+          "26a09edaad3f3bbe570709c94c83f19432f683eb76ef58fed58770b7a39068c0",
+          "8aaf0700b831259be601202df3e7db4463de1a09afabe575d20620e7e0803abc",
+          "ac996882db20630b45ed5ea88cefdcebaaff5b3e308899ec75d61590054c68da",
+          "391d808494673619ae418fdb5dd0eadd704129d324e0137d993e2136f20619d2",
+          "175519f41da5155b4cdf2b99bea720deddb9fa52e8852641b8df1cfeb478e71f",
+          "e9e7d8e345d9aa2aa652a4daae1f9154619ab6371a0ea1b7d085f0719a94f15b"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "No",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "4b6f88f57a41b394efffc605f7cb9205c8f696b9f9fc5a997c45c0735be05cf3",
+          "26a09edaad3f3bbe570709c94c83f19432f683eb76ef58fed58770b7a39068c0",
+          "7d2de6c7691a0de72e344c47dd35a78a8d0d98150325e053c739be330504e22f",
+          "2dfc81fca2d3a39dda9b40043eb0f1568363b691826b8b9cccf72dbf90f5dce4",
+          "f21699dcd3a4b127a423bf80ff509eb1651287e43516516b222de818317e9c1a",
+          "39b3e0a0a4d01a58b8dcf6fa3ff003deca6a0f367a806a9a725cb82d2ea30100",
+          "ac88d4212ebfe5fa4070148df87c93914492d8be083bec9bd2febc00bf06c6e0",
+          "28d126a57a5cedb5c1ee77bb1a2cbf6402cb7dfd17fe593542caf62b7e9547a3",
+          "a2f09226112aa292aed357d5f8f56d5a4cb1810da723d983a26a4e97717522f8",
+          "abd64974c2bca2d8a2de43f3b3299afbd600519148d72947317f65df246abd8f"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": false,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5abcf5ec55429959677d6b76",
+      "question": "Clone of clones played alongside a band from where? ",
+      "type": "bridge",
+      "gold_answer": "Cleveland, Ohio",
+      "gold_doc_ids": [
+        "a33f7e8b4bc5d841058ec36a45e48067fa2db15cc2b281e570bc3eb163164bc3",
+        "c942ae55109de48566ec291a47e52fdcfcd350a242c2ffc54fe172a4d969fbfe"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "noanswer",
+        "citation_ranks": [],
+        "ranked_doc_ids": [
+          "37ef72710aedfa2b9fa71093227f48984c5367698b3e6114c3cef5d385c46dab",
+          "c942ae55109de48566ec291a47e52fdcfcd350a242c2ffc54fe172a4d969fbfe",
+          "48d3dc64844567b0b50367d5ace3a9510ddcb3fffed107d8062b991de16bc342",
+          "51e3f39a647cabd334df4da2d4f256f817eddabbf61e127e1bc04d3c0583dd0d",
+          "213b8704fa5df0c846ae81ae2aed193d184d3c6183c80af4f5ac3d8f0e571661",
+          "f34180159a930e4c04d285778a68d1711294a35a12470ef84d61dda829965486",
+          "bb0483eb9df19ab40977b169306b2b8ba00128da19626179141e417949fc45f1",
+          "8522e252fe3873a4c8e6be6e43a81b120fa7388923afe4e10cca9f388abc0d98",
+          "7f72fd493c8a9b0fa19918401ce353ae589cafbc85f3ff928a59fd2a58e57d22",
+          "391d808494673619ae418fdb5dd0eadd704129d324e0137d993e2136f20619d2"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "Cleveland, Ohio",
+        "citation_ranks": [
+          1,
+          7
+        ],
+        "ranked_doc_ids": [
+          "c942ae55109de48566ec291a47e52fdcfcd350a242c2ffc54fe172a4d969fbfe",
+          "213b8704fa5df0c846ae81ae2aed193d184d3c6183c80af4f5ac3d8f0e571661",
+          "48d3dc64844567b0b50367d5ace3a9510ddcb3fffed107d8062b991de16bc342",
+          "37ef72710aedfa2b9fa71093227f48984c5367698b3e6114c3cef5d385c46dab",
+          "51e3f39a647cabd334df4da2d4f256f817eddabbf61e127e1bc04d3c0583dd0d",
+          "72843254b71393570d3a63d6ec03eb56a34117663ec1454f74fa0ed905f0e532",
+          "a33f7e8b4bc5d841058ec36a45e48067fa2db15cc2b281e570bc3eb163164bc3",
+          "f34180159a930e4c04d285778a68d1711294a35a12470ef84d61dda829965486",
+          "785c4b0f63fdce9434d9a932bed0bb3b567b842b0463feb5d523f226a0c22dfd",
+          "c968a439540bd496cf2d8656a5af202d96cb2eceb9d2192bc2f15b38ff7f9a15"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5ae20e265542994d89d5b325",
+      "question": "Who is the psychologist who wrote about the disciple of the person known as the \"Wild Woman of Buttle\"?",
+      "type": "bridge",
+      "gold_answer": "James G. Kiernan",
+      "gold_doc_ids": [
+        "1db14f5635e6840ab10be0db53fba256404044a235b0aec8a8ab645f9dc0a170",
+        "4f5ae8324a779f3d2380bf4b308e66e7933376997a157676b9b76e8ac8dd2f6d"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "noanswer",
+        "citation_ranks": [],
+        "ranked_doc_ids": [
+          "a4e5cfdf924e1ca31b43d864e25eb033f05ce454a208ab3e96592066c5e25501",
+          "4d226bdbbbd49e8f808f4af05e558e892592a82297b0779b96f68e0b80bc34e5",
+          "1db14f5635e6840ab10be0db53fba256404044a235b0aec8a8ab645f9dc0a170",
+          "e476cde7b2c7cebcd0b5c8fdab2808aa803c888906b91a6a6f01bd9b22394727",
+          "e866783db95c7d377ec524295bf896044f436e0559ece07c237a36438d47c77d",
+          "a3d096feeecb0bb1a58c85f3e3b804d67f4c65045dd30d48aa2781949b4d6766",
+          "46779c5ddbadbde690bcecb387ce32669fcf2111790b134f8d491a3e52d98799",
+          "f18d3b02f920d3a2c463accc91e4b01b41f3ecbd999cb8d23f7084330632b16f",
+          "0f1d30af3fd5c4aaa668f9f330230489282629723c7b241d4f6c216a3c9e6f63",
+          "217abef01ce7a99932c94b00d45efba2b957f2681f7851fe577aa4c4f9323c90"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Mary Jane Sherfey",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "1db14f5635e6840ab10be0db53fba256404044a235b0aec8a8ab645f9dc0a170",
+          "4d226bdbbbd49e8f808f4af05e558e892592a82297b0779b96f68e0b80bc34e5",
+          "a4e5cfdf924e1ca31b43d864e25eb033f05ce454a208ab3e96592066c5e25501",
+          "e476cde7b2c7cebcd0b5c8fdab2808aa803c888906b91a6a6f01bd9b22394727",
+          "e866783db95c7d377ec524295bf896044f436e0559ece07c237a36438d47c77d",
+          "cc6fdbf6043bac07c9f8a89008878af41c7580203eeaa6f47ee9b9e60b854f93",
+          "4e3c5dfe143cfe8325cb3e3dc95b11a3c1fd50413ca39bbcb7344280aa1d3398",
+          "689fcb6399d277a32a3248e34154fd9dcadc7a90479c0b2d69c932cb550a7e03",
+          "c0c83a70d6d150d4f23957caa1ea9ba7ba0cf0f2604683f114235bdad26e6cfb",
+          "bbfa7a8d45448495f8b083009fdf06bdaa7ccdfeeb0e8c4f4c26b8678ec203c8"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5a7323ef5542994cef4bc477",
+      "question": "Which battle took place first out of the Battle of the Ch'ongch'on River and the Battle of Tarawa?",
+      "type": "comparison",
+      "gold_answer": "The Battle of Tarawa",
+      "gold_doc_ids": [
+        "15c9f2952f1b2fdeba632961f9fb8a6f7b8f87149380adf4c83fc4353d49f1db",
+        "51d1f123b3b55d9c0d9933045759094e63722747302350b409781f884a21d127"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "the Battle of Tarawa",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "51d1f123b3b55d9c0d9933045759094e63722747302350b409781f884a21d127",
+          "15c9f2952f1b2fdeba632961f9fb8a6f7b8f87149380adf4c83fc4353d49f1db",
+          "3444df525b3ab76e7333b8e1081b00831fc40abdd203e66aa142b41c1994f769",
+          "f1fad963c00e1508b46c558dda97ef73c9df54d27e40da279d08a0ab85b8a820",
+          "c9a2b17fb114445e9ab9180c86387248f29c85848cda3a6a7945535f24107abc",
+          "ada1d7f72ab7021eec2a495913cb043e475794506a5bcd6b1f36ca8f29f1aebc",
+          "78c0b9ca2f75e1e52f10e96a18717c942e72e4f11934bd3f7cc3e39e59f96b1a",
+          "b101a9081883b660b5031959d815f69e668a23b51a8b9250700f7e2a78da7c5f",
+          "a69383c42639f854d1353b18ac5958d3ec5c14fa41602feae318062291e33794",
+          "dc780ba9adc1a8f9cc52d274419eed2159d2cdecbe6d5d7864ea98060f96c2d1"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "The Battle of Tarawa",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "51d1f123b3b55d9c0d9933045759094e63722747302350b409781f884a21d127",
+          "15c9f2952f1b2fdeba632961f9fb8a6f7b8f87149380adf4c83fc4353d49f1db",
+          "3444df525b3ab76e7333b8e1081b00831fc40abdd203e66aa142b41c1994f769",
+          "f1fad963c00e1508b46c558dda97ef73c9df54d27e40da279d08a0ab85b8a820",
+          "c9a2b17fb114445e9ab9180c86387248f29c85848cda3a6a7945535f24107abc",
+          "b101a9081883b660b5031959d815f69e668a23b51a8b9250700f7e2a78da7c5f",
+          "ec561519d4cfee6691ec1f47c1803d6258ef90adec4526c58fbefcaef659b4c2",
+          "b9883e72bb9ceb1a7ee3574a8f480b28dad0671567773a9fc62ba32a2ce75161",
+          "6e6ba1798b28d8e21d0d7204d70cfe2d1d637d8d6cdda5be88a336bfefb6a1b1",
+          "ada1d7f72ab7021eec2a495913cb043e475794506a5bcd6b1f36ca8f29f1aebc"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5a7322165542994cef4bc470",
+      "question": "What memeber of the artistic gymanstic team known as the \"Final Five\" who won a team gold medal at the Rio games was born on May 25, 1994?",
+      "type": "bridge",
+      "gold_answer": "Aly Raisman",
+      "gold_doc_ids": [
+        "9e6d0e5903f87aff1096e243fb1476e0026f2b26a5d0bdaaa4aa5981635f2e91",
+        "c2eccea729e8948492a71eda865dfc84bc7737df3667dc13f934cd67f08a5a09"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "Aly Raisman",
+        "citation_ranks": [
+          2,
+          3
+        ],
+        "ranked_doc_ids": [
+          "d0d1a390d7526539955f3a6040182b8bfa696118dc6da6a006d0ffccfc37adb2",
+          "9e6d0e5903f87aff1096e243fb1476e0026f2b26a5d0bdaaa4aa5981635f2e91",
+          "c2eccea729e8948492a71eda865dfc84bc7737df3667dc13f934cd67f08a5a09",
+          "6869b1f89608d939edb4c13ee1eeb48b3d272df5aab8fbc66af05d6d05b691cc",
+          "5eb4646ada09dca85d7ef9e3162ea14be50d2efd1611982235631240155d46c0",
+          "20955c9f0893384aaaaa6fe7cb8f98e9a59225c534c03a13bf12f676698b3e1a",
+          "f5f4f412e5e52b6125d09149ef3aaded2daa11cddf51e7b98c671885c26db751",
+          "142b39786c6cb391e975383b28aba607773faa1c109eca52545427a4ce8ad097",
+          "b58d42b1574ad1c7e02ecc26a48c366dde873e9c1f4ee0de9f07d617ec5745d1",
+          "c77ad4193ba083ed84ae8e41d36084dfa9c6b39fe9fc01114e571e80ef7caf8e"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Aly Raisman",
+        "citation_ranks": [
+          1,
+          5
+        ],
+        "ranked_doc_ids": [
+          "9e6d0e5903f87aff1096e243fb1476e0026f2b26a5d0bdaaa4aa5981635f2e91",
+          "5eb4646ada09dca85d7ef9e3162ea14be50d2efd1611982235631240155d46c0",
+          "d0d1a390d7526539955f3a6040182b8bfa696118dc6da6a006d0ffccfc37adb2",
+          "6869b1f89608d939edb4c13ee1eeb48b3d272df5aab8fbc66af05d6d05b691cc",
+          "c2eccea729e8948492a71eda865dfc84bc7737df3667dc13f934cd67f08a5a09",
+          "8eb5e927b92bd536b56c9f688b5054f8374e0477211ee6087172392b9afc5843",
+          "142b39786c6cb391e975383b28aba607773faa1c109eca52545427a4ce8ad097",
+          "e5b9584c0e0b2a99d010846b0ff7c881c5ab90002c15cdfc390d7d163e2c4e9d",
+          "a61490b11a5d42502fdb1f7411c63e9e1e4da23246c3f25c96032990c28f9c6a",
+          "d15c33032dcf1b7c433d39e6db01ad7f11b542a3d1c706fbc70a1c95980a9391"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5a772c395542993735360207",
+      "question": "What else was Baghdad known as during the Abbasid Caliphate?",
+      "type": "bridge",
+      "gold_answer": "the City of Peace",
+      "gold_doc_ids": [
+        "5d272c11119a57f0b789a8038d89e19c935521dc0181a8737b4730ae10bf6e2a",
+        "c7162a57c2bd21b57c8d3b49415225b590a726e48734c93b2866f7fee9f798d3"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "noanswer",
+        "citation_ranks": [],
+        "ranked_doc_ids": [
+          "257c33c142159a0d547d136d19815c014caecf30f79c6bb3bb866d682a9b3622",
+          "d1eadd63c70a2b58329a0df6c16517a081d22f11ff7d9c8857b923c4f7f956d6",
+          "73a59d5633646b5d949d6021d15482a84f3e9e1e7ced71c729bc2811395395b2",
+          "db0a1be65870d17a82476e646d60da2c2db5d11dd655e708081e0af623721be6",
+          "f3c4d1b6393361c4e205d76d10ca0f1cd6a0d5f7dba968aca933c087f88e8e8f",
+          "1f37534e1786b2bbe6520b44400a95a666caab44509e2dc574d95db030b40fa9",
+          "967eeafb4223b8f82b9c1cbb764d39b88ff619dd2cc56c921829608b29f1c9fb",
+          "18c2ac1ec778f0b8b816579c05b53da912e923e81e19c280ab33ac66394cd5bd",
+          "43b91e43bef59cc00d37a7e3d9d25c33b5f384844947ce37c2f233f33c2a3b1f",
+          "456000671246af3a43da71c3fdaccec8fbd9872e40c5eb2e44baa9d3a0711a90"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "noanswer",
+        "citation_ranks": [],
+        "ranked_doc_ids": [
+          "db0a1be65870d17a82476e646d60da2c2db5d11dd655e708081e0af623721be6",
+          "d1eadd63c70a2b58329a0df6c16517a081d22f11ff7d9c8857b923c4f7f956d6",
+          "257c33c142159a0d547d136d19815c014caecf30f79c6bb3bb866d682a9b3622",
+          "f3c4d1b6393361c4e205d76d10ca0f1cd6a0d5f7dba968aca933c087f88e8e8f",
+          "73a59d5633646b5d949d6021d15482a84f3e9e1e7ced71c729bc2811395395b2",
+          "1f37534e1786b2bbe6520b44400a95a666caab44509e2dc574d95db030b40fa9",
+          "967eeafb4223b8f82b9c1cbb764d39b88ff619dd2cc56c921829608b29f1c9fb",
+          "18c2ac1ec778f0b8b816579c05b53da912e923e81e19c280ab33ac66394cd5bd",
+          "aec6ca6911c347453f9288a1a4a59149b07260dc57e0a6bdc00f243545dd2f21",
+          "5d272c11119a57f0b789a8038d89e19c935521dc0181a8737b4730ae10bf6e2a"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5ae1801955429901ffe4aec4",
+      "question": "Where is the Cocoa Krispies and former Superman sponsor located?",
+      "type": "bridge",
+      "gold_answer": "Battle Creek, Michigan",
+      "gold_doc_ids": [
+        "7feef14eda097cb4e840bb9d933470899874c2634a736792616161c0ef51c70e",
+        "a8d412fb6306a4b7da31ab2538025c9e0e13a8a74b6051d96473d23076b84479"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "Battle Creek, Michigan",
+        "citation_ranks": [
+          2,
+          7
+        ],
+        "ranked_doc_ids": [
+          "a0df4d1ab20fd44f04338285b1936a08fdde42459cfacdde7cc4ba3faad01e40",
+          "9e3a52be94ca7701d6dc82efb5a162ceb2f583d56890ded952fab108256acff8",
+          "2845521903e10e6f1ff2b2b932fb9e8be2ef6ba5af7bf0a200bbd6cc2935159e",
+          "6f06d50bdb67fb2cf8a490347a6c0028715b5867054b283a137d832b0c0efa01",
+          "2f55eca9093ec7f6cd1d21ac9887832180630aaed4a56fda4e79b6b60635d80d",
+          "7532e5a8d32cde156ca528d0998ee2ceae5bb18e9a99f3045d573949ead73b16",
+          "a8d412fb6306a4b7da31ab2538025c9e0e13a8a74b6051d96473d23076b84479",
+          "d74e9d847e64e10b47c207f28d38fcd2086ae97d995409c1657fb464e2837dec",
+          "1a89c276106f37337bc8b87020442afb8c7d0f8dd2582859e0e9f84efe353238",
+          "923b89eb2c324271eff73cda0603ac2dc3529aef5ac39e4028957ec7643a0f9b"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": false,
+        "both_cited": false
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Battle Creek, Michigan",
+        "citation_ranks": [
+          2,
+          6
+        ],
+        "ranked_doc_ids": [
+          "2f55eca9093ec7f6cd1d21ac9887832180630aaed4a56fda4e79b6b60635d80d",
+          "9e3a52be94ca7701d6dc82efb5a162ceb2f583d56890ded952fab108256acff8",
+          "2845521903e10e6f1ff2b2b932fb9e8be2ef6ba5af7bf0a200bbd6cc2935159e",
+          "6f06d50bdb67fb2cf8a490347a6c0028715b5867054b283a137d832b0c0efa01",
+          "a0df4d1ab20fd44f04338285b1936a08fdde42459cfacdde7cc4ba3faad01e40",
+          "a8d412fb6306a4b7da31ab2538025c9e0e13a8a74b6051d96473d23076b84479",
+          "506470c969b26958ee1db556c85297be05773bd8f9b83a85086372c16e42eaf5",
+          "84f06f0af755a7f895d68ca8db9811e227d549f8f2e792d763d48384b0c6dbe9",
+          "85233637861506924d4e41ec0259c1858691f188910243e478ce577e5a0b4627",
+          "a43d102b6a781aef396129a2085122f0de6b2fe4eaff8fca223f19b6dac1c502"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": false,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5ae33fa95542990afbd1e0f2",
+      "question": "Did Minersville School District v. Gobitis and Gravel v. United States occur in the same decade?",
+      "type": "comparison",
+      "gold_answer": "no",
+      "gold_doc_ids": [
+        "511b0607ec959dff720ef5570287fe2dee1058568221f2b59609ead17e3ac5ef",
+        "c1d0c5f2701b98f2d708d0bf76090f69c596ff0162a3988cd177c0049020ffae"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "No",
+        "citation_ranks": [
+          3,
+          5
+        ],
+        "ranked_doc_ids": [
+          "ff5e97d0d04919ba1729e54a3b048083eb4b578b06350c610bec53aad4b8cfc0",
+          "3d978a6e54c16eaec9183391c13f0d94d689f23b88c2b33983af2fb0461a6095",
+          "c1d0c5f2701b98f2d708d0bf76090f69c596ff0162a3988cd177c0049020ffae",
+          "55f6bb0daa6fda6112e630d8aea552d3304784a9719a0ff8cd1cda72c1379ede",
+          "511b0607ec959dff720ef5570287fe2dee1058568221f2b59609ead17e3ac5ef",
+          "15fc2ce3c88349d4609be3a363933054122cad304ee20dc9c8ae1751ca66f746",
+          "8f5998571373d9f2fff0299cf2837c4f9fda3af82e49fa4aa2a9b9e1f29c8312",
+          "5090dafb39bf6fbdf9ed0592ea2462ac57819dadc7a37f85c2dec0ea2b0283a2",
+          "1708465533db9fde0fe2015af81be3bd84344c26db56db6000a384cc367bf1ae",
+          "0ecfa3445141fcc4302199830d046f2978713cf6d5d25a2492e047920a472b9d"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "No",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "c1d0c5f2701b98f2d708d0bf76090f69c596ff0162a3988cd177c0049020ffae",
+          "511b0607ec959dff720ef5570287fe2dee1058568221f2b59609ead17e3ac5ef",
+          "3d978a6e54c16eaec9183391c13f0d94d689f23b88c2b33983af2fb0461a6095",
+          "ff5e97d0d04919ba1729e54a3b048083eb4b578b06350c610bec53aad4b8cfc0",
+          "55f6bb0daa6fda6112e630d8aea552d3304784a9719a0ff8cd1cda72c1379ede",
+          "1708465533db9fde0fe2015af81be3bd84344c26db56db6000a384cc367bf1ae",
+          "c0a5dad8299246561d53daf538a949d8f8364cd412c1563a410e42987841e5f5",
+          "15fc2ce3c88349d4609be3a363933054122cad304ee20dc9c8ae1751ca66f746",
+          "1ccf1e9ef6d48f4ed85c077b537da3638cec47fb1ac1578f5f3165298d94dd53",
+          "63dc3876ea2e449afceb8988d425fb67474ddd6ace6e01abbc058eb4a94c8c6f"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5a8b40b055429949d91db50c",
+      "question": "John Michael Montgomery has had more than 30 singles on the \"Billboard\" country music charts, but what single from his fourth studio album What I Do the Best never reached the top ten on the Hot Country Songs charts?",
+      "type": "bridge",
+      "gold_answer": "\"Ain't Got Nothin' on Us\"",
+      "gold_doc_ids": [
+        "234a9a3690cf9fd5edcd30e2cb9591493cddf68aaa520f54d8ed9578e39bb531",
+        "3992b2eec5c5df5aafe70d87caae309cb7629135a31f8325addd7aa25ed729e3"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "Ain't Got Nothin' on Us",
+        "citation_ranks": [
+          1
+        ],
+        "ranked_doc_ids": [
+          "234a9a3690cf9fd5edcd30e2cb9591493cddf68aaa520f54d8ed9578e39bb531",
+          "33246e6690aa29e40a37bd1145683e03471fd79a774d582e1ea74fc0096c4e04",
+          "3992b2eec5c5df5aafe70d87caae309cb7629135a31f8325addd7aa25ed729e3",
+          "ec5a08ff23672680e58a6b6615cc87ded4c7fe0b844e9567b925427536de2a07",
+          "5c2e98673ba07e1bf20162286d7504f11428bed60389512fe61c5f10ccb29f3b",
+          "ea895faa90fdd74cb0844b13728f46f7bf318d7e9511fffe357cf1f6718fced5",
+          "7d7445bffb4d9d176178a071efe3ef341dd1146fa57d1b7cecb6720b31badc5a",
+          "911e8998603e1e915fb3810bc8606530d490b9b01e2b83568251e16ee6ce9335",
+          "41aa593d3e827741be9fc871e3b861c6a999ba5b36bc6875ce950b6d30a621ea",
+          "f591d749a639195bb15f9c0c245435d88a990aba97683f60d762e71620383a0c"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": false
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Ain't Got Nothin' on Us",
+        "citation_ranks": [
+          5
+        ],
+        "ranked_doc_ids": [
+          "3992b2eec5c5df5aafe70d87caae309cb7629135a31f8325addd7aa25ed729e3",
+          "5c2e98673ba07e1bf20162286d7504f11428bed60389512fe61c5f10ccb29f3b",
+          "33246e6690aa29e40a37bd1145683e03471fd79a774d582e1ea74fc0096c4e04",
+          "ec5a08ff23672680e58a6b6615cc87ded4c7fe0b844e9567b925427536de2a07",
+          "234a9a3690cf9fd5edcd30e2cb9591493cddf68aaa520f54d8ed9578e39bb531",
+          "8790e223863ac01aabd63c906a6c5594d0fa9284bc3036cb541a2da8588f342f",
+          "3dcb9c92d6b92611d48d217ce5eadb35059c12dedecff1325435c4fd4acbfad9",
+          "7d7445bffb4d9d176178a071efe3ef341dd1146fa57d1b7cecb6720b31badc5a",
+          "ea895faa90fdd74cb0844b13728f46f7bf318d7e9511fffe357cf1f6718fced5",
+          "e632f8ab81f54bad132a9229b67d4ed315568cb672a6942191b6e38af4b69a46"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": false
+      }
+    },
+    {
+      "id": "5a8b05c855429949d91db46a",
+      "question": "What country does Salmonby and Somersby, Lincolnshire have in common?",
+      "type": "bridge",
+      "gold_answer": "England",
+      "gold_doc_ids": [
+        "c2f947bdaec8db934798e17b674e570c89f96248bf99e1db7f9239e73760dea3",
+        "f6a8048a1ea9c12fe8e42f95435822374c496dff5364f08778fab95f25218aa9"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "England",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "c2f947bdaec8db934798e17b674e570c89f96248bf99e1db7f9239e73760dea3",
+          "f6a8048a1ea9c12fe8e42f95435822374c496dff5364f08778fab95f25218aa9",
+          "9277d6184f03e79add3e703a97c00069454830d23d2e0fb55b68c5f48a29b71b",
+          "06603e246d8a1529f26c030285340fcda608d378f8bab3e13cd49e57c37d29ba",
+          "fe1264d09cfa21c488d5d98d26916bd109e46a5a3804933ab8e156544ae99e30",
+          "cd20db6d87947be7218ba8a37a63c272901b003f6f3b773da0346038929a6832",
+          "2ad80e1e4c2c604d8b72408698cfe92773bf404740a467eaeefc87783d3aedb0",
+          "d2d97ea7bd2a07f089209faa8dbe8e50a550e8dda11bc3342531f637d408e288",
+          "5da1b5190581501a313807749fa69efda1323a707c2a89dc460aba951e508c65",
+          "ee6d83d62c437cbbcdba28351a0e05a9e5c71cd8318a54626879427ef8651eea"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "England",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "c2f947bdaec8db934798e17b674e570c89f96248bf99e1db7f9239e73760dea3",
+          "f6a8048a1ea9c12fe8e42f95435822374c496dff5364f08778fab95f25218aa9",
+          "06603e246d8a1529f26c030285340fcda608d378f8bab3e13cd49e57c37d29ba",
+          "fe1264d09cfa21c488d5d98d26916bd109e46a5a3804933ab8e156544ae99e30",
+          "9277d6184f03e79add3e703a97c00069454830d23d2e0fb55b68c5f48a29b71b",
+          "d2d97ea7bd2a07f089209faa8dbe8e50a550e8dda11bc3342531f637d408e288",
+          "2ad80e1e4c2c604d8b72408698cfe92773bf404740a467eaeefc87783d3aedb0",
+          "443e735358b128ac05e813ea1b6a77557a9dce6ab6b2b3f96dee4729a10c1a6e",
+          "91e020f0c6e00563d3a3ede32d30a1061c5e1629dac9d6c414fc207af4446da4",
+          "b002115b32852f8d56bc48eb9c9ace61ee8a6a459f3a5212f23521c33170f9f1"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5ae127c9554299422ee99612",
+      "question": "Fighting Cock is produced in what Kentucky county?",
+      "type": "bridge",
+      "gold_answer": "Nelson County",
+      "gold_doc_ids": [
+        "aed129fb31e76448998c00668fae3807344af0c53a923377d976274516b23deb",
+        "f91c620b60cbb7e7031897ea8f9675cafbc34ef578fc7e7a10d149ec75bb2923"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "Nelson County",
+        "citation_ranks": [
+          3,
+          6
+        ],
+        "ranked_doc_ids": [
+          "de812662d9e612aa65b608b130e3d1e37fcd995f9513f3debabb828a15eadf88",
+          "1313bc717b7ffd3e67b260253418fbaa112c4a70d7889c558a5a3b08d1e8fc3f",
+          "f91c620b60cbb7e7031897ea8f9675cafbc34ef578fc7e7a10d149ec75bb2923",
+          "46168c2e1c148c278c4a43eb2f3a18a46b318d0ca9313a24e54be0d0a27eea8e",
+          "9e4ef2381cc4362705e8ea78b220be1a1b8a96567d86b0ddb7dd01e9b8a6f664",
+          "aed129fb31e76448998c00668fae3807344af0c53a923377d976274516b23deb",
+          "2e6f0bfd80c83a7291dccba0c137ba3cc8f23287bac219f1758818b1af0a462b",
+          "d4157a10111775631e9b3d85214e38d8a8e0f7445c959a6138bb96198e537543",
+          "5be7502f0c014f8038976246a2871459aaa5e2b30d993b3ac8dbf3cae7dc4097",
+          "f1b5adf4fdae6e50343199688e1e2182d92fe61746cc8f2a6f8bfde9177c5680"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "Nelson County",
+        "citation_ranks": [
+          1,
+          6
+        ],
+        "ranked_doc_ids": [
+          "f91c620b60cbb7e7031897ea8f9675cafbc34ef578fc7e7a10d149ec75bb2923",
+          "9e4ef2381cc4362705e8ea78b220be1a1b8a96567d86b0ddb7dd01e9b8a6f664",
+          "46168c2e1c148c278c4a43eb2f3a18a46b318d0ca9313a24e54be0d0a27eea8e",
+          "1313bc717b7ffd3e67b260253418fbaa112c4a70d7889c558a5a3b08d1e8fc3f",
+          "de812662d9e612aa65b608b130e3d1e37fcd995f9513f3debabb828a15eadf88",
+          "aed129fb31e76448998c00668fae3807344af0c53a923377d976274516b23deb",
+          "2e6f0bfd80c83a7291dccba0c137ba3cc8f23287bac219f1758818b1af0a462b",
+          "cce77c8f7d04cfb4ccc4e4c763494b152d179666c99d47ead45f1cb2f7de07d2",
+          "ba5f7f837da2b5e0ab23c8fbba401964dff8762b8c1ff52a7712ab7bd9de33be",
+          "1ac56212df72ba5d0813c9d20ba4c7fd1a7827ed753dbc716209995b483a5e28"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5ae10df355429920d52342ac",
+      "question": "Where was the host of Australia's Got Talent born?",
+      "type": "bridge",
+      "gold_answer": "Warrnambool, Victoria",
+      "gold_doc_ids": [
+        "8b7eb7fc360635934cfa814f04aa367d4165971b698a2ed74babd9b269280a63",
+        "91d0f20524097b633e97c46f94c9e90b66b01b7459f902b576eab10073216593"
+      ],
+      "ppr": {
+        "arm": "A",
+        "answer": "Warrnambool, Victoria",
+        "citation_ranks": [
+          2,
+          5
+        ],
+        "ranked_doc_ids": [
+          "cc6fdbf6043bac07c9f8a89008878af41c7580203eeaa6f47ee9b9e60b854f93",
+          "8b7eb7fc360635934cfa814f04aa367d4165971b698a2ed74babd9b269280a63",
+          "72485b3e097499a4ce1b7c246bdd9e71f3099c9e90da0aa75d86c882e12a2b92",
+          "eddcec2deef7ebd67aaa26084cfcc4cdc8f8fdedbf7e8d8403ff70f00cbfc938",
+          "91d0f20524097b633e97c46f94c9e90b66b01b7459f902b576eab10073216593",
+          "59121c66ba692c3d4ac1fcaf3654aaf41ba0694c9465b4962ae1b46e479e67cf",
+          "3d6212c306331cbbed480fae4719ed2cd552933f42821e5d01c6315aeb41d7f6",
+          "2aa27a646aaa8b57fd3da441598b8c887c62f45565806ef1e4fe16ccd4d0215f",
+          "e58375f0e3e5a43bf981aba226816efdc81d3c9fda67a5ad6a2cb81c37517b9f",
+          "b58cbf27e0726c21ae53ac8110c8e8c9666413981e0c78c0d334cb5c097dced2"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "vector": {
+        "arm": "B",
+        "answer": "Warrnambool, Victoria",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "91d0f20524097b633e97c46f94c9e90b66b01b7459f902b576eab10073216593",
+          "8b7eb7fc360635934cfa814f04aa367d4165971b698a2ed74babd9b269280a63",
+          "72485b3e097499a4ce1b7c246bdd9e71f3099c9e90da0aa75d86c882e12a2b92",
+          "cc6fdbf6043bac07c9f8a89008878af41c7580203eeaa6f47ee9b9e60b854f93",
+          "eddcec2deef7ebd67aaa26084cfcc4cdc8f8fdedbf7e8d8403ff70f00cbfc938",
+          "3094c33b3541124ce1611e53a1a1310e11e7e519aad50b5d6ef0286d887eaea7",
+          "aa65673cecc5c6f79a03c1835fc3b7efb972b8c80725db1fe65d31a2f3bc88f5",
+          "89a47795c851ee69c1f04ebd151ede667563c117665918b6ac61ad84a73eff17",
+          "4f4ae6b8f359c0d85f8813112cf1143846e402ae6b0acac2feea4a4539c8858b",
+          "eb26bb96295ebe594228e0d00aeb99676056abeb03603c9ac6674c496778748a"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5ae0fb8855429920d523425b",
+      "question": "In which region is the town in which  Fort Kongenstein is located ?",
+      "type": "bridge",
+      "gold_answer": "the Greater Accra Region",
+      "gold_doc_ids": [
+        "b66b7ec22dfc69c7f1fcd279aa4498eeb734117bea83f636875422b05fe1e6c1",
+        "cf3d1f5e8a5dd1e0a5f6f5cccdc723cfe9dfa7a57a7a3ba4dbc9df7551a17a14"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "noanswer",
+        "citation_ranks": [],
+        "ranked_doc_ids": [
+          "cf3d1f5e8a5dd1e0a5f6f5cccdc723cfe9dfa7a57a7a3ba4dbc9df7551a17a14",
+          "be77c0f0cd4048949ee13aaf2f513f52902f0399f2632247691963e3e147832f",
+          "e94e0224ee8d3f63c90c6fd5c4b38825ae63d23d8cae5ca06fc5a7d81237054e",
+          "ad165a9433acc274b97d7d1ff2e87c983684a2a88f98da0063b218781e606b2a",
+          "cadb551ff9eaa0973076288dcb9dbe219026277f9fe1a3a2681c3532a97ac6ab",
+          "8b3e2f04b1f6ecabd874a941033ed5bcef2c2145849a730dd2394d1505fee9fd",
+          "ee458c600cc423cf9f3907b5a1c4ca6c8c8aeafdb1879b72c90883387d13a8de",
+          "2d870e0d02db5c7f34a9af13333f0c53ad95b9c1aba26bf085be474c82aacf7c",
+          "fa4f50db8e16dd7c1c60771b1258e72cb0786b5e5370f73a5edc7276f069468e",
+          "3575dbd191340d9910c0eee81db522ff59213613c8af47046acb17cc77a98f77"
+        ],
+        "em": false,
+        "f1": 0.0,
+        "both_retrieved": false,
+        "both_cited": false
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "Greater Accra Region",
+        "citation_ranks": [
+          5,
+          7
+        ],
+        "ranked_doc_ids": [
+          "cadb551ff9eaa0973076288dcb9dbe219026277f9fe1a3a2681c3532a97ac6ab",
+          "ad165a9433acc274b97d7d1ff2e87c983684a2a88f98da0063b218781e606b2a",
+          "be77c0f0cd4048949ee13aaf2f513f52902f0399f2632247691963e3e147832f",
+          "e94e0224ee8d3f63c90c6fd5c4b38825ae63d23d8cae5ca06fc5a7d81237054e",
+          "cf3d1f5e8a5dd1e0a5f6f5cccdc723cfe9dfa7a57a7a3ba4dbc9df7551a17a14",
+          "2d870e0d02db5c7f34a9af13333f0c53ad95b9c1aba26bf085be474c82aacf7c",
+          "b66b7ec22dfc69c7f1fcd279aa4498eeb734117bea83f636875422b05fe1e6c1",
+          "ee458c600cc423cf9f3907b5a1c4ca6c8c8aeafdb1879b72c90883387d13a8de",
+          "2112f34f944929e79ccda5d3bda447a593f4d01e672fcb2e2b77bc2374b23e9c",
+          "ae4bdee6c0bc5e560bed0df2637569518d5cdc623515b752ae48a53ded865b33"
+        ],
+        "em": true,
+        "f1": 1.0,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    },
+    {
+      "id": "5abea85f5542990832d3a070",
+      "question": "Timothy J. Sloan was the CEO of Wells Fargo who succeeded the CEO who took the job in what month?",
+      "type": "bridge",
+      "gold_answer": "June 2007",
+      "gold_doc_ids": [
+        "ad5ef43fbd373e72a0fd260fca2d2c75e65b2a76e125719e37d7ba170901805a",
+        "cf6c316bb7314297628dc25c47b7b7f96deb7d18d4394495a2123bf7e2b2d6a5"
+      ],
+      "vector": {
+        "arm": "A",
+        "answer": "June",
+        "citation_ranks": [
+          1,
+          2
+        ],
+        "ranked_doc_ids": [
+          "ad5ef43fbd373e72a0fd260fca2d2c75e65b2a76e125719e37d7ba170901805a",
+          "cf6c316bb7314297628dc25c47b7b7f96deb7d18d4394495a2123bf7e2b2d6a5",
+          "ddfb2f28b9c5de31c54bf27ce785d92281ad47f4768c3dd8ea9f8ac14e515647",
+          "bd32e5218a333dd35a94c5450cc3a3c2448921438e23a5d671feb402342b044c",
+          "3de4dd7195a38f3de9a4ae7371fed5fb4f2247887dfa676fc2b9ebe34934bd85",
+          "3a057f22366a740b90fc7155c2d2beb445c5c466166e6acd563a514973bc207e",
+          "bcf5f83697b1544f09f2cdbb93d97debf9452f4ca96c92dd8a6b8e2bec50ab9a",
+          "a7d2b0cd4340ac60e94b28b299016ed417b23b56f80eca72d533419c4b235508",
+          "8e0d6605a316c82a0c5d5386d46d0cef7ede95f788d471a2dc260c67d00ec4aa",
+          "7c73bedbe3f07126adc1f404b3ecfdf3d6d8594fd67cea2d4b3ba38b8d3a70e3"
+        ],
+        "em": false,
+        "f1": 0.6666666666666666,
+        "both_retrieved": true,
+        "both_cited": true
+      },
+      "ppr": {
+        "arm": "B",
+        "answer": "June",
+        "citation_ranks": [
+          2,
+          4
+        ],
+        "ranked_doc_ids": [
+          "ddfb2f28b9c5de31c54bf27ce785d92281ad47f4768c3dd8ea9f8ac14e515647",
+          "ad5ef43fbd373e72a0fd260fca2d2c75e65b2a76e125719e37d7ba170901805a",
+          "bd32e5218a333dd35a94c5450cc3a3c2448921438e23a5d671feb402342b044c",
+          "cf6c316bb7314297628dc25c47b7b7f96deb7d18d4394495a2123bf7e2b2d6a5",
+          "3de4dd7195a38f3de9a4ae7371fed5fb4f2247887dfa676fc2b9ebe34934bd85",
+          "84318c453efaca5e5817777bfde2af44cc5de538a7d1573f126a8640856c2c66",
+          "8e4f024f8513042e7d735568e83bec2ad90730c4843400e518089b84c32c9a01",
+          "a7d2b0cd4340ac60e94b28b299016ed417b23b56f80eca72d533419c4b235508",
+          "b22b556870210e652ec9a8d78ce78dd56585edce33920855279990f9ce16a805",
+          "bcf5f83697b1544f09f2cdbb93d97debf9452f4ca96c92dd8a6b8e2bec50ab9a"
+        ],
+        "em": false,
+        "f1": 0.6666666666666666,
+        "both_retrieved": true,
+        "both_cited": true
+      }
+    }
+  ]
+}
